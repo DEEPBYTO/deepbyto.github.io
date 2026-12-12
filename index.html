@@ -76,8 +76,8 @@
       --wave-blue: #2563eb; --wave-green: #059669; --modal-backdrop: rgba(0,0,0,0.4);
       --biz-gold: #d97706; --biz-gold-soft: rgba(217,119,6,0.12);
     }
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-    body { font-family: var(--font-sans); background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; transition: background 0.4s ease, color 0.3s ease; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; scroll-padding-top: 76px; }
+    body { font-family: var(--font-sans); background: #000; color: var(--text-primary); line-height: 1.6; overflow-x: hidden; transition: background 0.4s ease, color 0.3s ease; }
     ::selection { background: var(--accent); color: var(--bg-primary); }
     a { color: var(--text-primary); text-decoration: none; transition: color var(--transition); }
     a:hover { color: var(--text-secondary); }
@@ -89,25 +89,54 @@
     ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 12px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-    /* ---- WebGL background canvas ---- */
-    #gl-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
-    .bg-scrim { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 90% at 82% 12%, rgba(10,11,14,0.10) 0%, rgba(10,11,14,0.45) 45%, rgba(0,0,0,0.88) 100%); transition: background 0.4s ease; }
-    [data-theme="light"] .bg-scrim { background: radial-gradient(120% 90% at 82% 12%, rgba(255,255,255,0.15) 0%, rgba(245,245,245,0.65) 45%, rgba(245,245,245,0.92) 100%); }
+    /* ============ HERO — sticky planet rise + text fade ============ */
+    .hero { position: relative; height: 250vh; height: 250svh; background: #000; z-index: 1; }
+    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; z-index: 0; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .hero-copy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 3; pointer-events: none; }
+    .hero-copy .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .hero-title { display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .hero-title .wordmark-hero { display: block; width: auto; height: auto; max-height: clamp(3.5rem, 10vw, 6.5rem); filter: var(--wordmark-filter); transition: filter 0.4s ease; margin: 0 auto; }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(0.65rem, 1.1vw, 0.8rem);
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .hero-typing { font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--text-primary); font-weight: 500; min-height: 1.9rem; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .hero-typing .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); animation: blink 0.9s step-end infinite; margin-left: 2px; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .hero .lede { color: var(--text-secondary); font-size: clamp(15px, 1.2vw, 17.5px); max-width: 52ch; line-height: 1.7; margin: 0 auto; }
+    .hero-fade { position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, #000); opacity: 0; pointer-events: none; z-index: 2; }
+    @media (max-width: 760px) {
+      .hero-title .wordmark-hero { max-height: clamp(3rem, 14vw, 5rem); }
+      .hero-copy .wrap { padding: 0 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero { height: 100vh; height: 100svh; }
+    }
 
-    /* ---- WhatsApp float ---- */
-    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: var(--bg-primary); color: var(--text-primary); font-size: 2.2rem; box-shadow: 0 8px 30px var(--shadow-color); transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; border: 2px solid var(--whatsapp-border); cursor: pointer; text-decoration: none; }
-    .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 12px 40px var(--accent-glow); background: var(--bg-secondary); border-color: var(--accent); color: var(--text-primary); }
-    .whatsapp-float i { filter: drop-shadow(0 2px 4px var(--shadow-color)); }
-    @media (max-width: 480px) { .whatsapp-float { width: 52px; height: 52px; font-size: 1.8rem; bottom: 18px; right: 18px; } }
-
-    .theme-toggle { display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--glass-border); border-radius: 50px; padding: 6px 14px 6px 10px; color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: all var(--transition); font-family: var(--font-sans); background: var(--badge-bg); }
-    .theme-toggle:hover { border-color: var(--accent); color: var(--text-primary); background: var(--accent-dim); }
-    .theme-toggle i { font-size: 0.9rem; }
-    .theme-toggle .toggle-icon { display: flex; align-items: center; gap: 4px; }
-
-    /* ---- Navbar ---- */
-    .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 16px 0; background: var(--nav-bg); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid var(--glass-border); transition: background var(--transition), box-shadow var(--transition), border-color var(--transition); }
-    .navbar.scrolled { background: var(--nav-scrolled); backdrop-filter: blur(24px) saturate(1.3); -webkit-backdrop-filter: blur(24px) saturate(1.3); box-shadow: 0 4px 25px var(--shadow-color); }
+    /* ============ NAVBAR ============ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: var(--nav-scrolled);
+      box-shadow: 0 4px 25px var(--shadow-color);
+    }
     .navbar .container { display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { display: flex; align-items: center; }
     .nav-brand .wordmark { height: 26px; width: auto; display: block; filter: var(--wordmark-filter); transition: filter 0.4s ease; }
@@ -147,27 +176,17 @@
     .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
     .nav-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .theme-toggle { display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--glass-border); border-radius: 50px; padding: 6px 14px 6px 10px; color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: all var(--transition); font-family: var(--font-sans); background: var(--badge-bg); }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--text-primary); background: var(--accent-dim); }
+    .theme-toggle i { font-size: 0.9rem; }
+    .theme-toggle .toggle-icon { display: flex; align-items: center; gap: 4px; }
 
-    /* ---- Hero ---- */
-    .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; background-color: transparent; }
-    .hero-content { position: relative; z-index: 2; max-width: 820px; }
-    .hero-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem,10vw,6.5rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; display: flex; align-items: center; justify-content: flex-start; }
-    .hero-title .wordmark-hero { display: block; max-width: 100%; width: auto; height: auto; max-height: clamp(4rem,14vw,8rem); filter: var(--wordmark-filter); transition: filter 0.4s ease; }
-    .hero-description { font-size: 1.1rem; color: var(--text-secondary); max-width: 560px; line-height: 1.8; margin-bottom: 32px; }
-    .hero-typing { font-size: 1.05rem; color: var(--text-primary); font-weight: 500; min-height: 2.2rem; margin-bottom: 28px; display: flex; align-items: center; gap: 6px; }
-    .hero-typing .cursor { display: inline-block; width: 2px; height: 1.2em; background: var(--accent); animation: blink 0.9s step-end infinite; margin-left: 2px; }
-    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 36px; border-radius: 50px; background: var(--btn-primary-bg); color: var(--btn-primary-color); font-weight: 600; font-size: 0.95rem; border: none; cursor: pointer; transition: all var(--transition); box-shadow: 0 4px 15px var(--accent-glow); font-family: var(--font-sans); }
-    .btn-primary:hover { background: var(--btn-primary-hover); transform: translateY(-2px); box-shadow: 0 12px 25px var(--accent-glow); color: var(--btn-primary-color); }
-    .btn-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 36px; border-radius: 50px; background: transparent; color: var(--text-primary); font-weight: 500; font-size: 0.95rem; border: 1px solid var(--btn-secondary-border); cursor: pointer; transition: all var(--transition); font-family: var(--font-sans); }
-    .btn-secondary:hover { background: var(--btn-secondary-hover-bg); border-color: var(--accent); transform: translateY(-2px); }
+    /* ============ REST OF SITE ============ */
     .section-label { display: inline-block; font-family: var(--font-display); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-primary); margin-bottom: 12px; background: var(--accent-dim); padding: 4px 14px; border-radius: 50px; border: 1px solid var(--glass-border); }
     .section-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem,4vw,3rem); letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.15; color: var(--text-primary); }
     .section-title .highlight { color: var(--text-primary); }
     .section-desc { color: var(--text-secondary); max-width: 600px; font-size: 1.05rem; line-height: 1.7; }
 
-    /* ---- About / Vision / Mission ---- */
     #about { position: relative; background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); transition: background 0.4s ease, border-color 0.3s ease; overflow: hidden; isolation: isolate; }
     .about-waves { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
     .about-waves svg { position: absolute; width: 200%; height: 100%; top: 0; left: 0; }
@@ -190,7 +209,6 @@
     #vision { position: relative; background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); transition: background 0.4s ease, border-color 0.3s ease; overflow: hidden; isolation: isolate; }
     #mission { position: relative; background: var(--bg-secondary); border-bottom: 1px solid var(--border-subtle); transition: background 0.4s ease, border-color 0.3s ease; overflow: hidden; isolation: isolate; }
 
-    /* ---- Services ---- */
     #services { background: var(--bg-primary); position: relative; overflow: hidden; }
     .services-stack { margin-top: 0; display: flex; flex-direction: column; position: relative; z-index: 2; }
     .service-bg { position: relative; width: 100%; min-height: 80vh; display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; color: #ffffff; isolation: isolate; cursor: pointer; }
@@ -228,7 +246,6 @@
     .service-bg.right .service-bottom { justify-content: flex-end; }
     .service-bg.right h3 { margin-left: auto; }
 
-    /* ---- Business ---- */
     #business-card { background: var(--bg-secondary); position: relative; overflow: hidden; isolation: isolate; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
     .business-glow { position: absolute; top: -180px; left: -140px; width: 520px; height: 520px; border-radius: 50%; background: var(--biz-gold); opacity: 0.08; filter: blur(130px); pointer-events: none; z-index: 0; }
     [data-theme="light"] .business-glow { opacity: 0.1; }
@@ -268,7 +285,6 @@
     @media (max-width: 768px) { .business-header { margin-bottom: 32px; } .business-body { padding: 36px 26px; } .business-points { grid-template-columns: 1fr; } .business-actions { flex-direction: column; align-items: stretch; } .business-actions .btn-business { justify-content: center; } .business-media .business-stat { grid-template-columns: repeat(3,1fr); } .business-media .business-stat .stat-num { font-size: 0.85rem; } }
     @media (max-width: 480px) { .business-media { min-height: 240px; } .business-media .business-flag { top: 16px; left: 16px; padding: 6px 14px; font-size: 0.6rem; } .business-media .business-stat { bottom: 16px; left: 16px; right: 16px; } .business-media .business-stat .stat-item { padding: 10px 6px; } .business-media .business-stat .stat-num { font-size: 0.78rem; } .business-media .business-stat .stat-label { font-size: 0.52rem; } .business-body { padding: 30px 20px; } }
 
-    /* ---- Labs ---- */
     #labs { background: var(--bg-primary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); transition: background 0.4s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
     .labs-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 24px; margin-top: 48px; position: relative; z-index: 2; }
     .lab-card { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--lab-card-bg); border: 1px solid var(--glass-border); transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); cursor: pointer; display: flex; flex-direction: column; min-height: 320px; text-decoration: none; color: inherit; }
@@ -288,7 +304,6 @@
     .lab-card:hover::after { width: 100%; }
     .labs-note { margin-top: 32px; padding: 20px 28px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: 0.95rem; text-align: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); position: relative; z-index: 2; }
 
-    /* ---- Modal ---- */
     .suggest-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--modal-backdrop); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
     .suggest-modal.open { opacity: 1; visibility: visible; }
     .suggest-modal-inner { background: var(--bg-card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 36px 32px 32px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; transform: translateY(20px) scale(0.98); transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
@@ -310,7 +325,6 @@
     .suggest-option:hover .suggest-option-arrow { transform: translateX(4px); color: var(--text-primary); }
     @media (max-width: 480px) { .suggest-modal-inner { padding: 28px 20px 24px; } .suggest-modal h3 { font-size: 1.2rem; } .suggest-modal .suggest-intro { font-size: 0.9rem; } .suggest-option { padding: 14px; gap: 12px; } .suggest-option .suggest-option-icon { width: 36px; height: 36px; font-size: 1rem; } }
 
-    /* ---- Contact ---- */
     #contact { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); transition: background 0.4s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
     .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 48px; align-items: start; position: relative; z-index: 2; }
     .contact-info h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); }
@@ -332,7 +346,6 @@
     .collaboration-box h3 { font-size: 1.5rem; color: var(--text-primary); margin-bottom: 12px; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.02em; }
     .collaboration-box p { color: var(--text-secondary); max-width: 750px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; }
 
-    /* ---- Footer ---- */
     .footer { padding: 48px 0 32px; border-top: 1px solid var(--footer-border); background: var(--bg-primary); transition: background 0.4s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
     .footer .container { position: relative; z-index: 1; }
     .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
@@ -345,11 +358,9 @@
     .footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--footer-border); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
     .footer-bottom p { font-size: 0.75rem; color: var(--text-muted); }
 
-    /* ---- Reveal ---- */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ---- Responsive ---- */
     @media (max-width: 1024px) {
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
@@ -371,11 +382,7 @@
       .nav-dropdown-menu { position: static; left: auto; top: auto; transform: none; min-width: 0; width: 100%; padding: 0; margin-top: 0; background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; opacity: 1; visibility: visible; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
       .nav-dropdown.open .nav-dropdown-menu { transform: none; max-height: 520px; padding: 10px 0 0; }
       .nav-dropdown-menu a { justify-content: center; font-size: 1rem; padding: 10px 12px; }
-      .hero { padding: 120px 0 80px; min-height: 100vh; }
-      .hero-title { font-size: clamp(2.4rem,12vw,4rem); }
-      .hero-description { font-size: 1rem; }
-      .hero-buttons { flex-direction: column; align-items: stretch; }
-      .hero-buttons .btn-primary, .hero-buttons .btn-secondary { justify-content: center; }
+      .hero-copy .wrap { padding: 0 20px; }
       .about-values { grid-template-columns: 1fr 1fr; }
       .labs-grid { grid-template-columns: 1fr 1fr; }
       .footer-grid { flex-direction: column; text-align: center; }
@@ -401,7 +408,6 @@
       .labs-grid { grid-template-columns: 1fr; }
       .about-values { grid-template-columns: 1fr; }
       .footer-links { justify-content: center; }
-      .hero-title { font-size: 2.2rem; }
       .hero-typing { font-size: 0.9rem; flex-wrap: wrap; }
       .container { padding: 0 16px; }
       .contact-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -421,7 +427,6 @@
       .lab-card .lab-body { padding: 18px 18px 20px; }
       .lab-card h4 { font-size: 1rem; }
       .lab-card p { font-size: 0.8rem; }
-      .hero { min-height: 100vh; padding: 100px 0 60px; }
       .nav-brand .wordmark { height: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -431,9 +436,6 @@
   </style>
 </head>
 <body>
-  <canvas id="gl-bg" aria-hidden="true"></canvas>
-  <div class="bg-scrim" aria-hidden="true"></div>
-
   <a href="https://wa.me/923047467957?text=Hi%20DEEPBYTO!" 
      class="whatsapp-float" 
      target="_blank" 
@@ -442,99 +444,95 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <template id="header-template">
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-      <div class="container">
-        <a href="/index.html" class="nav-brand" aria-label="DEEPBYTO home">
-          <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark">
-        </a>
-        <ul class="nav-links" id="navLinks" role="menubar">
-          <li class="nav-dropdown" id="companyDropdown" role="none" data-section="about,vision,mission">
-            <button class="nav-dropdown-toggle" id="companyToggle" aria-haspopup="true" aria-expanded="false" aria-controls="companyMenu">
-              <span class="dd-text" data-scroll="about">Company</span>
-              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-            </button>
-            <ul class="nav-dropdown-menu" id="companyMenu" role="menu" aria-label="Company">
-              <li role="none"><a href="/index.html#about" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> About</a></li>
-              <li role="none"><a href="/index.html#vision" role="menuitem"><i class="fas fa-eye" aria-hidden="true"></i> Our Vision</a></li>
-              <li role="none"><a href="/index.html#mission" role="menuitem"><i class="fas fa-bullseye" aria-hidden="true"></i> Our Mission</a></li>
-            </ul>
-          </li>
-          <li class="nav-dropdown" id="servicesDropdown" role="none" data-section="services">
-            <button class="nav-dropdown-toggle" id="servicesToggle" aria-haspopup="true" aria-expanded="false" aria-controls="servicesMenu">
-              <span class="dd-text" data-scroll="services">Services</span>
-              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-            </button>
-            <ul class="nav-dropdown-menu" id="servicesMenu" role="menu" aria-label="Services">
-              <li role="none"><a href="/services/ai-services.html" role="menuitem"><i class="fas fa-robot" aria-hidden="true"></i> AI Services</a></li>
-              <li role="none"><a href="/services/web-services.html" role="menuitem"><i class="fas fa-globe" aria-hidden="true"></i> Web Services</a></li>
-              <li role="none"><a href="/services/software-development-services.html" role="menuitem"><i class="fas fa-code" aria-hidden="true"></i> Software Development</a></li>
-              <li role="none"><a href="/services/mobile-app-development-services.html" role="menuitem"><i class="fas fa-mobile-screen" aria-hidden="true"></i> Mobile App Development</a></li>
-              <li role="none"><a href="/services/cloud-deployment-services.html" role="menuitem"><i class="fas fa-cloud" aria-hidden="true"></i> Cloud &amp; Deployment</a></li>
-              <li role="none"><a href="/services/maintenance-support-services.html" role="menuitem"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> Maintenance &amp; Support</a></li>
-              <li role="none"><a href="/services/cybersecurity-services.html" role="menuitem"><i class="fas fa-shield-halved" aria-hidden="true"></i> Cybersecurity</a></li>
-            </ul>
-          </li>
-          <li role="none"><a href="https://deepbyto.github.io/business/" role="menuitem">Business</a></li>
-          <li class="nav-dropdown" id="techDropdown" role="none" data-section="labs">
-            <button class="nav-dropdown-toggle" id="techToggle" aria-haspopup="true" aria-expanded="false" aria-controls="techMenu">
-              <span class="dd-text" onclick="window.location.href='https://deepbyto.github.io/technologies/'">Technologies</span>
-              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-            </button>
-            <ul class="nav-dropdown-menu" id="techMenu" role="menu" aria-label="Technologies">
-              <li role="none"><a href="/technologies/ai-agents.html" role="menuitem"><i class="fas fa-robot" aria-hidden="true"></i> AI Agents</a></li>
-              <li role="none"><a href="/technologies/automation.html" role="menuitem"><i class="fas fa-gears" aria-hidden="true"></i> Automation</a></li>
-              <li role="none"><a href="/technologies/developer-tools.html" role="menuitem"><i class="fas fa-toolbox" aria-hidden="true"></i> Developer Tools</a></li>
-              <li role="none"><a href="/technologies/machine-learning.html" role="menuitem"><i class="fas fa-brain" aria-hidden="true"></i> Machine Learning</a></li>
-              <li role="none"><a href="/technologies/internal-platforms.html" role="menuitem"><i class="fas fa-server" aria-hidden="true"></i> Internal Platforms</a></li>
-              <li role="none"><a href="/technologies/digital-products.html" role="menuitem"><i class="fas fa-cube" aria-hidden="true"></i> Digital Products</a></li>
-            </ul>
-          </li>
-          <li class="nav-dropdown" id="moreDropdown" role="none">
-            <button class="nav-dropdown-toggle" id="moreToggle" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
-              More <i class="fas fa-chevron-down dd-chevron" aria-hidden="true"></i>
-            </button>
-            <ul class="nav-dropdown-menu" id="moreMenu" role="menu" aria-label="More pages">
-              <li role="none"><a href="https://deepbyto.github.io/demos/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-eye" aria-hidden="true"></i> Demos</a></li>
-              <li role="none"><a href="https://deepbyto.github.io/Tools/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-toolbox" aria-hidden="true"></i> Tools</a></li>
-              <li role="none"><a href="https://deepbyto.github.io/Articles%20%26%20Blogs/articles-blogs.html" role="menuitem"><i class="fas fa-newspaper" aria-hidden="true"></i> Articles &amp; Blogs</a></li>
-              <li role="none"><a href="#" id="suggestFromMore" role="menuitem"><i class="fas fa-lightbulb" aria-hidden="true"></i> Suggest a Tool</a></li>
-            </ul>
-          </li>
-          <li role="none"><a href="/index.html#contact" role="menuitem">Contact</a></li>
-          <li role="none">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-              <span class="toggle-icon"><i class="fas fa-moon" id="themeIcon"></i></span>
-              <span class="toggle-text" id="themeLabel">Dark</span>
-            </button>
-          </li>
-          <li role="none" class="nav-cta-mobile" style="display:none;">
-            <a href="/index.html#contact" class="nav-cta" style="display:inline-block;">Contact</a>
-          </li>
-        </ul>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-  </template>
-
-  <div id="site-header"></div>
-
-  <!-- HERO — badge/subtitle hata diye, sirf wordmark + description + typing + buttons -->
-  <section class="hero" id="hero" aria-label="Hero">
+  <!-- NAVBAR (hardcoded, fixed) -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
-      <div class="hero-content">
-        <h1 class="hero-title">
-          <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark-hero" />
-        </h1>
-        <p class="hero-description">Building AI-powered software, intelligent automation, digital products, and open-source technologies.</p>
-        <div class="hero-typing"><span id="typing-text"></span><span class="cursor"></span></div>
-        <div class="hero-buttons">
-          <a href="#about" class="btn-primary">Explore DEEPBYTO</a>
-          <a href="#contact" class="btn-secondary">Contact</a>
+      <a href="/index.html" class="nav-brand" aria-label="DEEPBYTO home">
+        <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark">
+      </a>
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li class="nav-dropdown" id="companyDropdown" role="none">
+          <button class="nav-dropdown-toggle" id="companyToggle" aria-haspopup="true" aria-expanded="false" aria-controls="companyMenu">
+            <span class="dd-text" data-scroll="about">Company</span>
+            <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+          </button>
+          <ul class="nav-dropdown-menu" id="companyMenu" role="menu" aria-label="Company">
+            <li role="none"><a href="/index.html#about" role="menuitem"><i class="fas fa-info-circle"></i> About</a></li>
+            <li role="none"><a href="/index.html#vision" role="menuitem"><i class="fas fa-eye"></i> Our Vision</a></li>
+            <li role="none"><a href="/index.html#mission" role="menuitem"><i class="fas fa-bullseye"></i> Our Mission</a></li>
+          </ul>
+        </li>
+        <li class="nav-dropdown" id="servicesDropdown" role="none">
+          <button class="nav-dropdown-toggle" id="servicesToggle" aria-haspopup="true" aria-expanded="false" aria-controls="servicesMenu">
+            <span class="dd-text" data-scroll="services">Services</span>
+            <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+          </button>
+          <ul class="nav-dropdown-menu" id="servicesMenu" role="menu" aria-label="Services">
+            <li role="none"><a href="/services/ai-services.html" role="menuitem"><i class="fas fa-robot"></i> AI Services</a></li>
+            <li role="none"><a href="/services/web-services.html" role="menuitem"><i class="fas fa-globe"></i> Web Services</a></li>
+            <li role="none"><a href="/services/software-development-services.html" role="menuitem"><i class="fas fa-code"></i> Software Development</a></li>
+            <li role="none"><a href="/services/mobile-app-development-services.html" role="menuitem"><i class="fas fa-mobile-screen"></i> Mobile App Development</a></li>
+            <li role="none"><a href="/services/cloud-deployment-services.html" role="menuitem"><i class="fas fa-cloud"></i> Cloud &amp; Deployment</a></li>
+            <li role="none"><a href="/services/maintenance-support-services.html" role="menuitem"><i class="fas fa-screwdriver-wrench"></i> Maintenance &amp; Support</a></li>
+            <li role="none"><a href="/services/cybersecurity-services.html" role="menuitem"><i class="fas fa-shield-halved"></i> Cybersecurity</a></li>
+          </ul>
+        </li>
+        <li role="none"><a href="https://deepbyto.github.io/business/" role="menuitem">Business</a></li>
+        <li class="nav-dropdown" id="techDropdown" role="none">
+          <button class="nav-dropdown-toggle" id="techToggle" aria-haspopup="true" aria-expanded="false" aria-controls="techMenu">
+            <span class="dd-text" onclick="window.location.href='https://deepbyto.github.io/technologies/'">Technologies</span>
+            <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down"></i></span>
+          </button>
+          <ul class="nav-dropdown-menu" id="techMenu" role="menu" aria-label="Technologies">
+            <li role="none"><a href="/technologies/ai-agents.html" role="menuitem"><i class="fas fa-robot"></i> AI Agents</a></li>
+            <li role="none"><a href="/technologies/automation.html" role="menuitem"><i class="fas fa-gears"></i> Automation</a></li>
+            <li role="none"><a href="/technologies/developer-tools.html" role="menuitem"><i class="fas fa-toolbox"></i> Developer Tools</a></li>
+            <li role="none"><a href="/technologies/machine-learning.html" role="menuitem"><i class="fas fa-brain"></i> Machine Learning</a></li>
+            <li role="none"><a href="/technologies/internal-platforms.html" role="menuitem"><i class="fas fa-server"></i> Internal Platforms</a></li>
+            <li role="none"><a href="/technologies/digital-products.html" role="menuitem"><i class="fas fa-cube"></i> Digital Products</a></li>
+          </ul>
+        </li>
+        <li class="nav-dropdown" id="moreDropdown" role="none">
+          <button class="nav-dropdown-toggle" id="moreToggle" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
+            More <i class="fas fa-chevron-down dd-chevron"></i>
+          </button>
+          <ul class="nav-dropdown-menu" id="moreMenu" role="menu" aria-label="More pages">
+            <li role="none"><a href="https://deepbyto.github.io/demos/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-eye"></i> Demos</a></li>
+            <li role="none"><a href="https://deepbyto.github.io/Tools/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-toolbox"></i> Tools</a></li>
+            <li role="none"><a href="https://deepbyto.github.io/Articles%20%26%20Blogs/articles-blogs.html" role="menuitem"><i class="fas fa-newspaper"></i> Articles &amp; Blogs</a></li>
+            <li role="none"><a href="#" id="suggestFromMore" role="menuitem"><i class="fas fa-lightbulb"></i> Suggest a Tool</a></li>
+          </ul>
+        </li>
+        <li role="none"><a href="/index.html#contact" role="menuitem">Contact</a></li>
+        <li role="none">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="toggle-icon"><i class="fas fa-moon" id="themeIcon"></i></span>
+            <span class="toggle-text" id="themeLabel">Dark</span>
+          </button>
+        </li>
+        <li role="none" class="nav-cta-mobile" style="display:none;">
+          <a href="/index.html#contact" class="nav-cta" style="display:inline-block;">Contact</a>
+        </li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO — new sticky planet-rise animation -->
+  <section class="hero" id="hero">
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="hero-copy" id="heroCopy">
+        <div class="wrap">
+          <h1 class="hero-title"><img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark-hero" /></h1>
+          <p class="hero-tagline">AI &amp; Software Innovation · Digital Solutions Provider</p>
+          <div class="hero-typing"><span id="typing-text"></span><span class="cursor"></span></div>
+          <p class="lede">Building AI-powered software, intelligent automation, digital products, and open-source technologies.</p>
         </div>
       </div>
+      <div class="hero-fade" id="heroFade"></div>
     </div>
   </section>
 
@@ -892,6 +890,7 @@
       const savedTheme = localStorage.getItem('deepbyto-theme') || 'dark';
       setTheme(savedTheme);
 
+      /* HERO TYPING */
       const taglines = ['Welcome to DEEPBYTO','Engineering Intelligent Systems','Creating Digital Products','AI Automation Solutions','Open Source Innovation','Building the Future','Transforming Ideas into Software','Intelligent Engineering','Research. Build. Innovate.','Building AI-Powered Software'];
       const typingEl = document.getElementById('typing-text');
       if (typingEl) {
@@ -1049,18 +1048,48 @@
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSuggest(); });
       }
 
+      initHeaderEvents();
+
       (async function () {
-        await loadComponent('header-template', '#site-header', '/index.html');
         await loadComponent('footer-template', '#site-footer', '/index.html');
-        initHeaderEvents();
         setTheme(localStorage.getItem('deepbyto-theme') || 'dark');
       })();
     })();
   </script>
 
-  <!-- Planet — CLEAR, BIG, ROTATING, WHITE ARCS -->
+  <!-- HERO SCROLL (planet rise + text fade) -->
+  <script>
+    (function(){
+      const hero = document.getElementById('hero');
+      const heroCopy = document.getElementById('heroCopy');
+      const heroFade = document.getElementById('heroFade');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.__hero = { p: 0 };
+      const sm = (a,b,x) => { const t = Math.min(1, Math.max(0, (x-a)/(b-a))); return t*t*(3-2*t); };
+
+      function onScroll() {
+        const r = hero.getBoundingClientRect();
+        const span = hero.offsetHeight - innerHeight;
+        const p = reduce || span <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / span));
+        window.__hero.p = p;
+
+        const a = 1 - sm(.10, .40, p);
+        heroCopy.style.opacity = a;
+        heroCopy.style.transform = `translateY(${-sm(.10, .40, p) * 40}px)`;
+        heroCopy.style.visibility = a < .01 ? 'hidden' : 'visible';
+
+        heroFade.style.opacity = sm(.84, 1, p);
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      onScroll();
+    })();
+  </script>
+
+  <!-- THREE.JS PLANET — clear, bright, sharp -->
   <script type="module">
-    const canvas = document.getElementById('gl-bg');
+    const canvas = document.getElementById('gl');
+    const heroEl = document.getElementById('hero');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function fail() { canvas.style.display = 'none'; }
     let THREE;
@@ -1072,8 +1101,8 @@
     if (THREE) try { await start(); } catch (e) { console.error(e); fail(); }
 
     async function start() {
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setClearColor(0x000000, 0);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+      renderer.setClearColor(0x000000, 1);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       const scene = new THREE.Scene();
       const cam = new THREE.PerspectiveCamera(35, 1, .1, 200);
@@ -1098,7 +1127,7 @@
         stars.renderOrder = 0; scene.add(stars);
       }
 
-      /* PLANET — bada, clear */
+      /* PLANET */
       const planet = new THREE.Group(); scene.add(planet);
       const R = 9;
       {
@@ -1123,7 +1152,7 @@
             bri.push(.5 + Math.min(.3, L * .9)); siz.push(2.2);
             if (rnd() < .011) cities.push(v);
           } else if (i % 3 === 0) {
-            pos.push(v.x * R, v.y * R, v.z * R); bri.push(.10); siz.push(1.3);
+            pos.push(v.x * R, v.y * R, v.z * R); bri.push(.1); siz.push(1.3);
           }
         }
         for (const c of cities) {
@@ -1142,15 +1171,15 @@
           uniforms: { uT: { value: 0 }, uPx: { value: 1 } },
           vertexShader: `attribute float aB; attribute float aS; uniform float uT; uniform float uPx; varying float vB; varying float vF;
             void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normalize(position)); vF=dot(n,normalize(-mv.xyz));
-            vB=aB*(.86+.14*sin(uT*1.1+position.x*3.+position.y*2.)); gl_PointSize=aS*uPx*(24./-mv.z); gl_Position=projectionMatrix*mv; }`,
+            vB=aB*(.86+.14*sin(uT*1.1+position.x*3.+position.y*2.)); gl_PointSize=aS*uPx*(26./-mv.z); gl_Position=projectionMatrix*mv; }`,
           fragmentShader: `varying float vB; varying float vF; void main(){ float d=length(gl_PointCoord-.5); if(d>.5)discard;
             float face=smoothstep(-.05,.4,vF); vec3 cold=vec3(.55,.68,1.0); vec3 warm=vec3(1.,.94,.82);
             vec3 c=mix(cold,warm,smoothstep(.35,.8,vB)); float rim=pow(1.-clamp(vF,0.,1.),3.); c+=vec3(.3,.42,.9)*rim*.7;
-            gl_FragColor=vec4(c,smoothstep(.5,.08,d)*face*vB*1.7); }`
+            gl_FragColor=vec4(c,smoothstep(.55,.06,d)*face*vB*1.9); }`
         });
         const pts = new THREE.Points(g, m); pts.renderOrder = 1; planet.add(pts); planet.userData.mat = m;
 
-        /* ARCS — WHITE, CLEAR */
+        /* ARCS — white, clear */
         const ap = [], at = [], aph = [];
         let made = 0, guard = 0;
         while (made < 34 && guard++ < 3000 && cities.length > 2) {
@@ -1176,7 +1205,7 @@
             void main(){ vT=aT; vP=aP; vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normalize(position)); vF=dot(n,normalize(-mv.xyz)); gl_Position=projectionMatrix*mv; }`,
           fragmentShader: `uniform float uT; varying float vT; varying float vP; varying float vF;
             void main(){ float h=fract(uT*.12+vP)*1.4-.2; float d=h-vT; float trail=step(0.,d)*smoothstep(.30,0.,d);
-            float a=(.30+1.*trail)*smoothstep(-.05,.30,vF); vec3 c=mix(vec3(.55,.7,1.),vec3(1.,1.,1.),trail); gl_FragColor=vec4(c,a); }`
+            float a=(.28+1.*trail)*smoothstep(-.05,.30,vF); gl_FragColor=vec4(mix(vec3(.60,.75,1.),vec3(1.,1.,1.),trail),a); }`
         });
         const arcs = new THREE.LineSegments(ag, am); arcs.renderOrder = 3; planet.add(arcs); planet.userData.arcs = am;
 
@@ -1189,6 +1218,7 @@
         atm.renderOrder = 2; planet.add(atm);
       }
 
+      /* LAYOUT */
       let planetY = -10.3, mobile = false;
       function resize() {
         const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, 1.75);
@@ -1202,36 +1232,31 @@
       }
       addEventListener('resize', resize);
 
+      /* POINTER */
       const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
       if (matchMedia('(pointer:fine)').matches && !reduce) {
         addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
       }
 
-      let pS = 0;
-      function getScrollProgress() {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      }
-
-      const tgt = new THREE.Vector3();
+      /* RENDER */
+      const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+      let pS = 0; const tgt = new THREE.Vector3();
       function render(now) {
         const t = reduce ? 8 : now / 1000;
         ptr.x += (ptr.tx - ptr.x) * .05;
         ptr.y += (ptr.ty - ptr.y) * .05;
-        const target = reduce ? 0 : getScrollProgress();
-        pS += (target - pS) * (reduce ? 1 : .08);
+        pS += ((window.__hero?.p || 0) - pS) * (reduce ? 1 : .12);
+        const e = ease(pS);
 
-        cam.position.set(ptr.x * .35, -ptr.y * .18 + pS * .5, 10 - pS * 1.2);
-        tgt.set(0, -pS * 1.5, 0);
+        cam.position.set(ptr.x * .35, -e * .7 - ptr.y * .18, 10 - e * 2.8);
+        tgt.set(0, -e * 1.9, -e * 4);
         cam.lookAt(tgt);
 
-        // ✅ WORLD UPPER-RIGHT SIDE (bada + clear)
-        planet.position.set(mobile ? 2.4 : 3.6, planetY + 2.2 + pS * 1.2, -8);
-        // ✅ ROTATION — zyada visible
-        planet.rotation.set(.28 + ptr.y * .03, t * .08 + ptr.x * .12, .12);
+        planet.position.set(0, planetY + e * 1.7, -8);
+        planet.rotation.set(.28, t * .08 + e * .75, .12);
         planet.userData.mat.uniforms.uT.value = t;
         planet.userData.arcs.uniforms.uT.value = t;
-        stars.position.y = pS * .8;
+        stars.position.y = e * .8;
         stars.material.uniforms.uT.value = t;
 
         renderer.render(scene, cam);
@@ -1239,7 +1264,7 @@
       resize();
 
       let vis = true;
-      new IntersectionObserver(es => { vis = es[0].isIntersecting }, { threshold: 0 }).observe(canvas);
+      new IntersectionObserver(es => { vis = es[0].isIntersecting }, { threshold: 0 }).observe(heroEl);
       if (reduce) { render(performance.now()); }
       else { const loop = n => { if (vis && !document.hidden) render(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
     }
