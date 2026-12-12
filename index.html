@@ -89,7 +89,7 @@
     ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 12px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-    /* ============ HERO — sticky planet rise + text fade ============ */
+    /* ============ HERO ============ */
     .hero { position: relative; height: 250vh; height: 250svh; background: #000; z-index: 1; }
     .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; z-index: 0; }
     .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -97,46 +97,18 @@
     .hero-copy .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; text-align: center; display: flex; flex-direction: column; align-items: center; }
     .hero-title { display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
     .hero-title .wordmark-hero { display: block; width: auto; height: auto; max-height: clamp(3.5rem, 10vw, 6.5rem); filter: var(--wordmark-filter); transition: filter 0.4s ease; margin: 0 auto; }
-    .hero-tagline {
-      font-family: var(--font-display);
-      font-size: clamp(0.65rem, 1.1vw, 0.8rem);
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-      text-align: center;
-    }
+    .hero-tagline { font-family: var(--font-display); font-size: clamp(0.65rem, 1.1vw, 0.8rem); font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 22px; text-align: center; }
     .hero-typing { font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--text-primary); font-weight: 500; min-height: 1.9rem; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 4px; }
     .hero-typing .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); animation: blink 0.9s step-end infinite; margin-left: 2px; }
     @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
     .hero .lede { color: var(--text-secondary); font-size: clamp(15px, 1.2vw, 17.5px); max-width: 52ch; line-height: 1.7; margin: 0 auto; }
     .hero-fade { position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, #000); opacity: 0; pointer-events: none; z-index: 2; }
-    @media (max-width: 760px) {
-      .hero-title .wordmark-hero { max-height: clamp(3rem, 14vw, 5rem); }
-      .hero-copy .wrap { padding: 0 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero { height: 100vh; height: 100svh; }
-    }
+    @media (max-width: 760px) { .hero-title .wordmark-hero { max-height: clamp(3rem, 14vw, 5rem); } .hero-copy .wrap { padding: 0 20px; } }
+    @media (prefers-reduced-motion: reduce) { .hero { height: 100vh; height: 100svh; } }
 
     /* ============ NAVBAR ============ */
-    .navbar {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 16px 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(18px) saturate(1.2);
-      -webkit-backdrop-filter: blur(18px) saturate(1.2);
-      border-bottom: 1px solid var(--glass-border);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
-    }
-    .navbar.scrolled {
-      background: var(--nav-scrolled);
-      box-shadow: 0 4px 25px var(--shadow-color);
-    }
+    .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 16px 0; background: var(--nav-bg); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid var(--glass-border); transition: background 0.3s ease, box-shadow 0.3s ease; }
+    .navbar.scrolled { background: var(--nav-scrolled); box-shadow: 0 4px 25px var(--shadow-color); }
     .navbar .container { display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { display: flex; align-items: center; }
     .nav-brand .wordmark { height: 26px; width: auto; display: block; filter: var(--wordmark-filter); transition: filter 0.4s ease; }
@@ -361,6 +333,11 @@
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: var(--bg-primary); color: var(--text-primary); font-size: 2.2rem; box-shadow: 0 8px 30px var(--shadow-color); transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; border: 2px solid var(--whatsapp-border); cursor: pointer; text-decoration: none; }
+    .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 12px 40px var(--accent-glow); background: var(--bg-secondary); border-color: var(--accent); color: var(--text-primary); }
+    .whatsapp-float i { filter: drop-shadow(0 2px 4px var(--shadow-color)); }
+    @media (max-width: 480px) { .whatsapp-float { width: 52px; height: 52px; font-size: 1.8rem; bottom: 18px; right: 18px; } }
+
     @media (max-width: 1024px) {
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
@@ -436,91 +413,117 @@
   </style>
 </head>
 <body>
-  <a href="https://wa.me/923047467957?text=Hi%20DEEPBYTO!" 
-     class="whatsapp-float" 
-     target="_blank" 
-     rel="noopener noreferrer" 
-     aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
+  <a href="https://wa.me/923047467957?text=Hi%20DEEPBYTO!" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-  <!-- NAVBAR (hardcoded, fixed) -->
-  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <a href="/index.html" class="nav-brand" aria-label="DEEPBYTO home">
-        <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark">
-      </a>
-      <ul class="nav-links" id="navLinks" role="menubar">
-        <li class="nav-dropdown" id="companyDropdown" role="none">
-          <button class="nav-dropdown-toggle" id="companyToggle" aria-haspopup="true" aria-expanded="false" aria-controls="companyMenu">
-            <span class="dd-text" data-scroll="about">Company</span>
-            <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-          </button>
-          <ul class="nav-dropdown-menu" id="companyMenu" role="menu" aria-label="Company">
-            <li role="none"><a href="/index.html#about" role="menuitem"><i class="fas fa-info-circle"></i> About</a></li>
-            <li role="none"><a href="/index.html#vision" role="menuitem"><i class="fas fa-eye"></i> Our Vision</a></li>
-            <li role="none"><a href="/index.html#mission" role="menuitem"><i class="fas fa-bullseye"></i> Our Mission</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown" id="servicesDropdown" role="none">
-          <button class="nav-dropdown-toggle" id="servicesToggle" aria-haspopup="true" aria-expanded="false" aria-controls="servicesMenu">
-            <span class="dd-text" data-scroll="services">Services</span>
-            <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-          </button>
-          <ul class="nav-dropdown-menu" id="servicesMenu" role="menu" aria-label="Services">
-            <li role="none"><a href="/services/ai-services.html" role="menuitem"><i class="fas fa-robot"></i> AI Services</a></li>
-            <li role="none"><a href="/services/web-services.html" role="menuitem"><i class="fas fa-globe"></i> Web Services</a></li>
-            <li role="none"><a href="/services/software-development-services.html" role="menuitem"><i class="fas fa-code"></i> Software Development</a></li>
-            <li role="none"><a href="/services/mobile-app-development-services.html" role="menuitem"><i class="fas fa-mobile-screen"></i> Mobile App Development</a></li>
-            <li role="none"><a href="/services/cloud-deployment-services.html" role="menuitem"><i class="fas fa-cloud"></i> Cloud &amp; Deployment</a></li>
-            <li role="none"><a href="/services/maintenance-support-services.html" role="menuitem"><i class="fas fa-screwdriver-wrench"></i> Maintenance &amp; Support</a></li>
-            <li role="none"><a href="/services/cybersecurity-services.html" role="menuitem"><i class="fas fa-shield-halved"></i> Cybersecurity</a></li>
-          </ul>
-        </li>
-        <li role="none"><a href="https://deepbyto.github.io/business/" role="menuitem">Business</a></li>
-        <li class="nav-dropdown" id="techDropdown" role="none">
-          <button class="nav-dropdown-toggle" id="techToggle" aria-haspopup="true" aria-expanded="false" aria-controls="techMenu">
-            <span class="dd-text" onclick="window.location.href='https://deepbyto.github.io/technologies/'">Technologies</span>
-            <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down"></i></span>
-          </button>
-          <ul class="nav-dropdown-menu" id="techMenu" role="menu" aria-label="Technologies">
-            <li role="none"><a href="/technologies/ai-agents.html" role="menuitem"><i class="fas fa-robot"></i> AI Agents</a></li>
-            <li role="none"><a href="/technologies/automation.html" role="menuitem"><i class="fas fa-gears"></i> Automation</a></li>
-            <li role="none"><a href="/technologies/developer-tools.html" role="menuitem"><i class="fas fa-toolbox"></i> Developer Tools</a></li>
-            <li role="none"><a href="/technologies/machine-learning.html" role="menuitem"><i class="fas fa-brain"></i> Machine Learning</a></li>
-            <li role="none"><a href="/technologies/internal-platforms.html" role="menuitem"><i class="fas fa-server"></i> Internal Platforms</a></li>
-            <li role="none"><a href="/technologies/digital-products.html" role="menuitem"><i class="fas fa-cube"></i> Digital Products</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown" id="moreDropdown" role="none">
-          <button class="nav-dropdown-toggle" id="moreToggle" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
-            More <i class="fas fa-chevron-down dd-chevron"></i>
-          </button>
-          <ul class="nav-dropdown-menu" id="moreMenu" role="menu" aria-label="More pages">
-            <li role="none"><a href="https://deepbyto.github.io/demos/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-eye"></i> Demos</a></li>
-            <li role="none"><a href="https://deepbyto.github.io/Tools/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-toolbox"></i> Tools</a></li>
-            <li role="none"><a href="https://deepbyto.github.io/Articles%20%26%20Blogs/articles-blogs.html" role="menuitem"><i class="fas fa-newspaper"></i> Articles &amp; Blogs</a></li>
-            <li role="none"><a href="#" id="suggestFromMore" role="menuitem"><i class="fas fa-lightbulb"></i> Suggest a Tool</a></li>
-          </ul>
-        </li>
-        <li role="none"><a href="/index.html#contact" role="menuitem">Contact</a></li>
-        <li role="none">
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-            <span class="toggle-icon"><i class="fas fa-moon" id="themeIcon"></i></span>
-            <span class="toggle-text" id="themeLabel">Dark</span>
-          </button>
-        </li>
-        <li role="none" class="nav-cta-mobile" style="display:none;">
-          <a href="/index.html#contact" class="nav-cta" style="display:inline-block;">Contact</a>
-        </li>
-      </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+  <!-- =============================================================
+       SHARED HEADER + FOOTER TEMPLATES
+       index.html reads these and caches them to localStorage.
+       Other pages read the cache (or fetch /index.html once).
+       Do NOT rename the IDs.
+       ============================================================= -->
+  <template id="header-template">
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <a href="/index.html" class="nav-brand" aria-label="DEEPBYTO home">
+          <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark">
+        </a>
+        <ul class="nav-links" id="navLinks" role="menubar">
+          <li class="nav-dropdown" id="companyDropdown" role="none">
+            <button class="nav-dropdown-toggle" id="companyToggle" aria-haspopup="true" aria-expanded="false" aria-controls="companyMenu">
+              <span class="dd-text" data-scroll="about">Company</span>
+              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+            </button>
+            <ul class="nav-dropdown-menu" id="companyMenu" role="menu" aria-label="Company">
+              <li role="none"><a href="/index.html#about" role="menuitem"><i class="fas fa-info-circle"></i> About</a></li>
+              <li role="none"><a href="/index.html#vision" role="menuitem"><i class="fas fa-eye"></i> Our Vision</a></li>
+              <li role="none"><a href="/index.html#mission" role="menuitem"><i class="fas fa-bullseye"></i> Our Mission</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown" id="servicesDropdown" role="none">
+            <button class="nav-dropdown-toggle" id="servicesToggle" aria-haspopup="true" aria-expanded="false" aria-controls="servicesMenu">
+              <span class="dd-text" data-scroll="services">Services</span>
+              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+            </button>
+            <ul class="nav-dropdown-menu" id="servicesMenu" role="menu" aria-label="Services">
+              <li role="none"><a href="/services/ai-services.html" role="menuitem"><i class="fas fa-robot"></i> AI Services</a></li>
+              <li role="none"><a href="/services/web-services.html" role="menuitem"><i class="fas fa-globe"></i> Web Services</a></li>
+              <li role="none"><a href="/services/software-development-services.html" role="menuitem"><i class="fas fa-code"></i> Software Development</a></li>
+              <li role="none"><a href="/services/mobile-app-development-services.html" role="menuitem"><i class="fas fa-mobile-screen"></i> Mobile App Development</a></li>
+              <li role="none"><a href="/services/cloud-deployment-services.html" role="menuitem"><i class="fas fa-cloud"></i> Cloud &amp; Deployment</a></li>
+              <li role="none"><a href="/services/maintenance-support-services.html" role="menuitem"><i class="fas fa-screwdriver-wrench"></i> Maintenance &amp; Support</a></li>
+              <li role="none"><a href="/services/cybersecurity-services.html" role="menuitem"><i class="fas fa-shield-halved"></i> Cybersecurity</a></li>
+            </ul>
+          </li>
+          <li role="none"><a href="https://deepbyto.github.io/business/" role="menuitem">Business</a></li>
+          <li class="nav-dropdown" id="techDropdown" role="none">
+            <button class="nav-dropdown-toggle" id="techToggle" aria-haspopup="true" aria-expanded="false" aria-controls="techMenu">
+              <span class="dd-text" onclick="window.location.href='https://deepbyto.github.io/technologies/'">Technologies</span>
+              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down"></i></span>
+            </button>
+            <ul class="nav-dropdown-menu" id="techMenu" role="menu" aria-label="Technologies">
+              <li role="none"><a href="/technologies/ai-agents.html" role="menuitem"><i class="fas fa-robot"></i> AI Agents</a></li>
+              <li role="none"><a href="/technologies/automation.html" role="menuitem"><i class="fas fa-gears"></i> Automation</a></li>
+              <li role="none"><a href="/technologies/developer-tools.html" role="menuitem"><i class="fas fa-toolbox"></i> Developer Tools</a></li>
+              <li role="none"><a href="/technologies/machine-learning.html" role="menuitem"><i class="fas fa-brain"></i> Machine Learning</a></li>
+              <li role="none"><a href="/technologies/internal-platforms.html" role="menuitem"><i class="fas fa-server"></i> Internal Platforms</a></li>
+              <li role="none"><a href="/technologies/digital-products.html" role="menuitem"><i class="fas fa-cube"></i> Digital Products</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown" id="moreDropdown" role="none">
+            <button class="nav-dropdown-toggle" id="moreToggle" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
+              More <i class="fas fa-chevron-down dd-chevron"></i>
+            </button>
+            <ul class="nav-dropdown-menu" id="moreMenu" role="menu" aria-label="More pages">
+              <li role="none"><a href="https://deepbyto.github.io/demos/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-eye"></i> Demos</a></li>
+              <li role="none"><a href="https://deepbyto.github.io/Tools/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-toolbox"></i> Tools</a></li>
+              <li role="none"><a href="https://deepbyto.github.io/Articles%20%26%20Blogs/articles-blogs.html" role="menuitem"><i class="fas fa-newspaper"></i> Articles &amp; Blogs</a></li>
+              <li role="none"><a href="#" id="suggestFromMore" role="menuitem"><i class="fas fa-lightbulb"></i> Suggest a Tool</a></li>
+            </ul>
+          </li>
+          <li role="none"><a href="/index.html#contact" role="menuitem">Contact</a></li>
+          <li role="none">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+              <span class="toggle-icon"><i class="fas fa-moon" id="themeIcon"></i></span>
+              <span class="toggle-text" id="themeLabel">Dark</span>
+            </button>
+          </li>
+          <li role="none" class="nav-cta-mobile" style="display:none;">
+            <a href="/index.html#contact" class="nav-cta" style="display:inline-block;">Contact</a>
+          </li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </template>
 
-  <!-- HERO — new sticky planet-rise animation -->
+  <template id="footer-template">
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="fb-name"><img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO"></div>
+            <div class="fb-tagline">AI &amp; Software Innovation</div>
+          </div>
+          <div class="footer-links">
+            <a href="https://deepbyto.github.io/business/">Business</a>
+            <a href="https://github.com/DEEPBYTO" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://x.com/deepbyto" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://youtube.com/@DEEPBYTO" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://discord.gg/HWhBYHjApe" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href="mailto:deepbyto@gmail.com">Email</a>
+            <a href="https://whatsapp.com/channel/0029Vb7amWN89ingvwgz6V0T" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 DEEPBYTO. All rights reserved.</p></div>
+      </div>
+    </footer>
+  </template>
+
+  <div id="site-header"></div>
+
+  <!-- ============ HERO ============ -->
   <section class="hero" id="hero">
     <div class="stage" id="stage">
       <canvas id="gl" aria-hidden="true"></canvas>
@@ -832,29 +835,6 @@
     </div>
   </section>
 
-  <template id="footer-template">
-    <footer class="footer" role="contentinfo">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <div class="fb-name"><img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO"></div>
-            <div class="fb-tagline">AI &amp; Software Innovation</div>
-          </div>
-          <div class="footer-links">
-            <a href="https://deepbyto.github.io/business/">Business</a>
-            <a href="https://github.com/DEEPBYTO" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://x.com/deepbyto" target="_blank" rel="noopener noreferrer">X</a>
-            <a href="https://youtube.com/@DEEPBYTO" target="_blank" rel="noopener noreferrer">YouTube</a>
-            <a href="https://discord.gg/HWhBYHjApe" target="_blank" rel="noopener noreferrer">Discord</a>
-            <a href="mailto:deepbyto@gmail.com">Email</a>
-            <a href="https://whatsapp.com/channel/0029Vb7amWN89ingvwgz6V0T" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </div>
-        </div>
-        <div class="footer-bottom"><p>&copy; 2026 DEEPBYTO. All rights reserved.</p></div>
-      </div>
-    </footer>
-  </template>
-
   <div id="site-footer"></div>
 
   <div class="suggest-modal" id="suggestModal" role="dialog" aria-modal="true" aria-labelledby="suggestModalTitle" aria-hidden="true">
@@ -871,6 +851,12 @@
     </div>
   </div>
 
+  <!-- =============================================================
+       GLOBAL SHARED JS (runs on every page that includes it)
+       - Injects header/footer from template, localStorage, or /index.html
+       - Wires up dropdowns, theme toggle, mobile menu, suggest modal
+       - Caches header/footer to localStorage for other pages
+       ============================================================= -->
   <script>
     (function () {
       'use strict';
@@ -887,67 +873,37 @@
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.content = theme === 'light' ? '#f5f5f5' : '#000000';
       }
-      const savedTheme = localStorage.getItem('deepbyto-theme') || 'dark';
-      setTheme(savedTheme);
+      setTheme(localStorage.getItem('deepbyto-theme') || 'dark');
 
-      /* HERO TYPING */
-      const taglines = ['Welcome to DEEPBYTO','Engineering Intelligent Systems','Creating Digital Products','AI Automation Solutions','Open Source Innovation','Building the Future','Transforming Ideas into Software','Intelligent Engineering','Research. Build. Innovate.','Building AI-Powered Software'];
-      const typingEl = document.getElementById('typing-text');
-      if (typingEl) {
-        let ti = 0, ci = 0, del = false;
-        const speed = 80;
-        function typeEffect() {
-          const cur = taglines[ti];
-          if (!del) {
-            typingEl.textContent = cur.substring(0, ci + 1); ci++;
-            if (ci === cur.length) { del = true; setTimeout(typeEffect, 2600); return; }
-            setTimeout(typeEffect, speed + Math.random() * 40);
-          } else {
-            typingEl.textContent = cur.substring(0, ci); ci--;
-            if (ci < 0) { del = false; ti = (ti + 1) % taglines.length; setTimeout(typeEffect, 400); return; }
-            setTimeout(typeEffect, speed * 0.5 + Math.random() * 30);
-          }
-        }
-        setTimeout(typeEffect, 600);
+      function getTemplate(id) {
+        const tpl = document.getElementById(id);
+        return tpl ? tpl.innerHTML : null;
       }
+      function saveToStorage(key, html) { try { localStorage.setItem(key, html); } catch (e) {} }
+      function readFromStorage(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-      const revealElements = document.querySelectorAll('.reveal');
-      function revealOnScroll() {
-        const wh = window.innerHeight;
-        revealElements.forEach(el => {
-          const r = el.getBoundingClientRect();
-          if (r.top < wh - 100) el.classList.add('visible');
-        });
-      }
-      window.addEventListener('scroll', revealOnScroll);
-      window.addEventListener('resize', revealOnScroll);
-      setTimeout(revealOnScroll, 300);
-
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          const id = this.getAttribute('href');
-          if (id === '#') return;
-          const t = document.querySelector(id);
-          if (t) {
-            e.preventDefault();
-            const top = t.getBoundingClientRect().top + window.scrollY - 80;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-        });
-      });
-
-      async function loadComponent(templateId, targetSelector, sourcePage) {
-        const target = document.querySelector(targetSelector);
-        if (!target) return;
-        const tpl = document.getElementById(templateId);
-        if (tpl) { target.innerHTML = tpl.innerHTML; return; }
+      async function fetchFromIndex(id) {
         try {
-          const res = await fetch(sourcePage, { cache: 'no-store' });
+          const res = await fetch('/index.html', { cache: 'no-store' });
           const html = await res.text();
           const doc = new DOMParser().parseFromString(html, 'text/html');
-          const remote = doc.getElementById(templateId);
-          if (remote) target.innerHTML = remote.innerHTML;
-        } catch (e) { console.error('Component load failed:', templateId, e); }
+          const tpl = doc.getElementById(id);
+          return tpl ? tpl.innerHTML : null;
+        } catch (e) { return null; }
+      }
+
+      async function injectShared() {
+        const headerTarget = document.getElementById('site-header');
+        const footerTarget = document.getElementById('site-footer');
+
+        let headerHTML = getTemplate('header-template') || readFromStorage('deepbyto-header') || await fetchFromIndex('header-template');
+        let footerHTML = getTemplate('footer-template') || readFromStorage('deepbyto-footer') || await fetchFromIndex('footer-template');
+
+        if (headerTarget && headerHTML) { headerTarget.innerHTML = headerHTML; saveToStorage('deepbyto-header', headerHTML); }
+        if (footerTarget && footerHTML) { footerTarget.innerHTML = footerHTML; saveToStorage('deepbyto-footer', footerHTML); }
+
+        initHeaderEvents();
+        setTheme(localStorage.getItem('deepbyto-theme') || 'dark');
       }
 
       function initHeaderEvents() {
@@ -965,10 +921,9 @@
         }
 
         if (navbar) {
-          window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) navbar.classList.add('scrolled');
-            else navbar.classList.remove('scrolled');
-          });
+          const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
         }
 
         function closeAllDropdowns() {
@@ -1048,19 +1003,19 @@
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSuggest(); });
       }
 
-      initHeaderEvents();
-
-      (async function () {
-        await loadComponent('footer-template', '#site-footer', '/index.html');
-        setTheme(localStorage.getItem('deepbyto-theme') || 'dark');
-      })();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectShared);
+      } else {
+        injectShared();
+      }
     })();
   </script>
 
-  <!-- HERO SCROLL (planet rise + text fade) -->
+  <!-- HERO SCROLL (homepage only) -->
   <script>
     (function(){
       const hero = document.getElementById('hero');
+      if (!hero) return;
       const heroCopy = document.getElementById('heroCopy');
       const heroFade = document.getElementById('heroFade');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1072,12 +1027,10 @@
         const span = hero.offsetHeight - innerHeight;
         const p = reduce || span <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / span));
         window.__hero.p = p;
-
         const a = 1 - sm(.10, .40, p);
         heroCopy.style.opacity = a;
         heroCopy.style.transform = `translateY(${-sm(.10, .40, p) * 40}px)`;
         heroCopy.style.visibility = a < .01 ? 'hidden' : 'visible';
-
         heroFade.style.opacity = sm(.84, 1, p);
       }
       addEventListener('scroll', onScroll, { passive: true });
@@ -1086,187 +1039,239 @@
     })();
   </script>
 
-  <!-- THREE.JS PLANET — clear, bright, sharp -->
+  <!-- HERO TYPING (homepage only) -->
+  <script>
+    (function(){
+      const typingEl = document.getElementById('typing-text');
+      if (!typingEl) return;
+      const taglines = ['Welcome to DEEPBYTO','Engineering Intelligent Systems','Creating Digital Products','AI Automation Solutions','Open Source Innovation','Building the Future','Transforming Ideas into Software','Intelligent Engineering','Research. Build. Innovate.','Building AI-Powered Software'];
+      let ti = 0, ci = 0, del = false;
+      const speed = 80;
+      function typeEffect() {
+        const cur = taglines[ti];
+        if (!del) {
+          typingEl.textContent = cur.substring(0, ci + 1); ci++;
+          if (ci === cur.length) { del = true; setTimeout(typeEffect, 2600); return; }
+          setTimeout(typeEffect, speed + Math.random() * 40);
+        } else {
+          typingEl.textContent = cur.substring(0, ci); ci--;
+          if (ci < 0) { del = false; ti = (ti + 1) % taglines.length; setTimeout(typeEffect, 400); return; }
+          setTimeout(typeEffect, speed * 0.5 + Math.random() * 30);
+        }
+      }
+      setTimeout(typeEffect, 600);
+    })();
+  </script>
+
+  <!-- REVEAL ANIMATIONS -->
+  <script>
+    (function(){
+      const revealElements = document.querySelectorAll('.reveal');
+      if (!revealElements.length) return;
+      function revealOnScroll() {
+        const wh = window.innerHeight;
+        revealElements.forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.top < wh - 100) el.classList.add('visible');
+        });
+      }
+      window.addEventListener('scroll', revealOnScroll, { passive: true });
+      window.addEventListener('resize', revealOnScroll);
+      setTimeout(revealOnScroll, 300);
+    })();
+  </script>
+
+  <!-- SMOOTH ANCHOR SCROLL -->
+  <script>
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const id = this.getAttribute('href');
+          if (id === '#') return;
+          const t = document.querySelector(id);
+          if (t) {
+            e.preventDefault();
+            const top = t.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- THREE.JS PLANET (homepage only — exits early if no #gl canvas) -->
   <script type="module">
     const canvas = document.getElementById('gl');
-    const heroEl = document.getElementById('hero');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function fail() { canvas.style.display = 'none'; }
-    let THREE;
-    try {
-      const probe = document.createElement('canvas');
-      if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
-      THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
-    } catch (e) { fail(); }
-    if (THREE) try { await start(); } catch (e) { console.error(e); fail(); }
+    if (canvas) {
+      const heroEl = document.getElementById('hero');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function fail() { canvas.style.display = 'none'; }
+      let THREE;
+      try {
+        const probe = document.createElement('canvas');
+        if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
+        THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
+      } catch (e) { fail(); }
+      if (THREE) try { await start(); } catch (e) { console.error(e); fail(); }
 
-    async function start() {
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-      renderer.setClearColor(0x000000, 1);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      const scene = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(35, 1, .1, 200);
-      cam.position.set(0, 0, 10);
+      async function start() {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+        renderer.setClearColor(0x000000, 1);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        const scene = new THREE.Scene();
+        const cam = new THREE.PerspectiveCamera(35, 1, .1, 200);
+        cam.position.set(0, 0, 10);
 
-      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2831 * v); };
+        let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2831 * v); };
 
-      /* STARS */
-      {
-        const n = 1600, p = new Float32Array(n * 3), s = new Float32Array(n);
-        for (let i = 0; i < n; i++) { p[i*3] = (rnd()-.5)*140; p[i*3+1] = (rnd()-.3)*80; p[i*3+2] = -40 - rnd()*30; s[i] = rnd(); }
-        const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-        g.setAttribute('aS', new THREE.BufferAttribute(s, 1));
-        var stars = new THREE.Points(g, new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-          uniforms: { uT: { value: 0 }, uPx: { value: 1 } },
-          vertexShader: `attribute float aS; uniform float uT; uniform float uPx; varying float vA; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vA=.25+.55*aS*(.6+.4*sin(uT*1.5+aS*40.)); gl_PointSize=(1.+aS*1.6)*uPx; gl_Position=projectionMatrix*mv; }`,
-          fragmentShader: `varying float vA; void main(){ float d=length(gl_PointCoord-.5); if(d>.5)discard; gl_FragColor=vec4(vec3(.78,.84,1.),vA*smoothstep(.5,.0,d)); }`
-        }));
-        stars.renderOrder = 0; scene.add(stars);
-      }
-
-      /* PLANET */
-      const planet = new THREE.Group(); scene.add(planet);
-      const R = 9;
-      {
-        const conts = [];
-        for (let i = 0; i < 9; i++) {
-          const v = new THREE.Vector3(gauss(), gauss() * .8, gauss()).normalize();
-          conts.push([v, .55 + rnd() * .35]);
+        {
+          const n = 1600, p = new Float32Array(n * 3), s = new Float32Array(n);
+          for (let i = 0; i < n; i++) { p[i*3] = (rnd()-.5)*140; p[i*3+1] = (rnd()-.3)*80; p[i*3+2] = -40 - rnd()*30; s[i] = rnd(); }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+          g.setAttribute('aS', new THREE.BufferAttribute(s, 1));
+          var stars = new THREE.Points(g, new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            uniforms: { uT: { value: 0 }, uPx: { value: 1 } },
+            vertexShader: `attribute float aS; uniform float uT; uniform float uPx; varying float vA; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vA=.25+.55*aS*(.6+.4*sin(uT*1.5+aS*40.)); gl_PointSize=(1.+aS*1.6)*uPx; gl_Position=projectionMatrix*mv; }`,
+            fragmentShader: `varying float vA; void main(){ float d=length(gl_PointCoord-.5); if(d>.5)discard; gl_FragColor=vec4(vec3(.78,.84,1.),vA*smoothstep(.5,.0,d)); }`
+          }));
+          stars.renderOrder = 0; scene.add(stars);
         }
-        const land = v => {
-          let m = -9;
-          for (const [c, r] of conts) m = Math.max(m, v.dot(c) - r);
-          return m + .07 * Math.sin(v.x * 13.) * Math.sin(v.y * 11. + 1.) * Math.sin(v.z * 9. + 2.);
-        };
-        const pos = [], bri = [], siz = [], cities = [];
-        const N = 32000, ga = Math.PI * (3 - Math.sqrt(5));
-        for (let i = 0; i < N; i++) {
-          const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i;
-          const v = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
-          const L = land(v);
-          if (L > 0) {
-            pos.push(v.x * R, v.y * R, v.z * R);
-            bri.push(.5 + Math.min(.3, L * .9)); siz.push(2.2);
-            if (rnd() < .011) cities.push(v);
-          } else if (i % 3 === 0) {
-            pos.push(v.x * R, v.y * R, v.z * R); bri.push(.1); siz.push(1.3);
+
+        const planet = new THREE.Group(); scene.add(planet);
+        const R = 9;
+        {
+          const conts = [];
+          for (let i = 0; i < 9; i++) {
+            const v = new THREE.Vector3(gauss(), gauss() * .8, gauss()).normalize();
+            conts.push([v, .55 + rnd() * .35]);
           }
-        }
-        for (const c of cities) {
-          const k = 18 + Math.floor(rnd() * 70), sg = .012 + rnd() * .02;
-          for (let j = 0; j < k; j++) {
-            const v = c.clone().add(new THREE.Vector3(gauss()*sg, gauss()*sg, gauss()*sg)).normalize();
-            pos.push(v.x*R, v.y*R, v.z*R); bri.push(.65 + rnd()*.35); siz.push(1.5 + rnd()*1.5);
-          }
-        }
-        const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-        g.setAttribute('aB', new THREE.Float32BufferAttribute(bri, 1));
-        g.setAttribute('aS', new THREE.Float32BufferAttribute(siz, 1));
-        const m = new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-          uniforms: { uT: { value: 0 }, uPx: { value: 1 } },
-          vertexShader: `attribute float aB; attribute float aS; uniform float uT; uniform float uPx; varying float vB; varying float vF;
-            void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normalize(position)); vF=dot(n,normalize(-mv.xyz));
-            vB=aB*(.86+.14*sin(uT*1.1+position.x*3.+position.y*2.)); gl_PointSize=aS*uPx*(26./-mv.z); gl_Position=projectionMatrix*mv; }`,
-          fragmentShader: `varying float vB; varying float vF; void main(){ float d=length(gl_PointCoord-.5); if(d>.5)discard;
-            float face=smoothstep(-.05,.4,vF); vec3 cold=vec3(.55,.68,1.0); vec3 warm=vec3(1.,.94,.82);
-            vec3 c=mix(cold,warm,smoothstep(.35,.8,vB)); float rim=pow(1.-clamp(vF,0.,1.),3.); c+=vec3(.3,.42,.9)*rim*.7;
-            gl_FragColor=vec4(c,smoothstep(.55,.06,d)*face*vB*1.9); }`
-        });
-        const pts = new THREE.Points(g, m); pts.renderOrder = 1; planet.add(pts); planet.userData.mat = m;
-
-        /* ARCS — white, clear */
-        const ap = [], at = [], aph = [];
-        let made = 0, guard = 0;
-        while (made < 34 && guard++ < 3000 && cities.length > 2) {
-          const a = cities[Math.floor(rnd()*cities.length)], b = cities[Math.floor(rnd()*cities.length)];
-          const ang = a.angleTo(b); if (ang < .25 || ang > 1.3) continue;
-          const ph = rnd(), seg = 72;
-          for (let i = 0; i < seg; i++) {
-            for (const t of [i/seg, (i+1)/seg]) {
-              const v = new THREE.Vector3().copy(a).lerp(b, t).normalize().multiplyScalar(R * (1 + Math.sin(Math.PI*t)*.16*ang));
-              ap.push(v.x, v.y, v.z); at.push(t); aph.push(ph);
+          const land = v => {
+            let m = -9;
+            for (const [c, r] of conts) m = Math.max(m, v.dot(c) - r);
+            return m + .07 * Math.sin(v.x * 13.) * Math.sin(v.y * 11. + 1.) * Math.sin(v.z * 9. + 2.);
+          };
+          const pos = [], bri = [], siz = [], cities = [];
+          const N = 32000, ga = Math.PI * (3 - Math.sqrt(5));
+          for (let i = 0; i < N; i++) {
+            const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i;
+            const v = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
+            const L = land(v);
+            if (L > 0) {
+              pos.push(v.x * R, v.y * R, v.z * R);
+              bri.push(.5 + Math.min(.3, L * .9)); siz.push(2.2);
+              if (rnd() < .011) cities.push(v);
+            } else if (i % 3 === 0) {
+              pos.push(v.x * R, v.y * R, v.z * R); bri.push(.1); siz.push(1.3);
             }
           }
-          made++;
+          for (const c of cities) {
+            const k = 18 + Math.floor(rnd() * 70), sg = .012 + rnd() * .02;
+            for (let j = 0; j < k; j++) {
+              const v = c.clone().add(new THREE.Vector3(gauss()*sg, gauss()*sg, gauss()*sg)).normalize();
+              pos.push(v.x*R, v.y*R, v.z*R); bri.push(.65 + rnd()*.35); siz.push(1.5 + rnd()*1.5);
+            }
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+          g.setAttribute('aB', new THREE.Float32BufferAttribute(bri, 1));
+          g.setAttribute('aS', new THREE.Float32BufferAttribute(siz, 1));
+          const m = new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            uniforms: { uT: { value: 0 }, uPx: { value: 1 } },
+            vertexShader: `attribute float aB; attribute float aS; uniform float uT; uniform float uPx; varying float vB; varying float vF;
+              void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normalize(position)); vF=dot(n,normalize(-mv.xyz));
+              vB=aB*(.86+.14*sin(uT*1.1+position.x*3.+position.y*2.)); gl_PointSize=aS*uPx*(26./-mv.z); gl_Position=projectionMatrix*mv; }`,
+            fragmentShader: `varying float vB; varying float vF; void main(){ float d=length(gl_PointCoord-.5); if(d>.5)discard;
+              float face=smoothstep(-.05,.4,vF); vec3 cold=vec3(.55,.68,1.0); vec3 warm=vec3(1.,.94,.82);
+              vec3 c=mix(cold,warm,smoothstep(.35,.8,vB)); float rim=pow(1.-clamp(vF,0.,1.),3.); c+=vec3(.3,.42,.9)*rim*.7;
+              gl_FragColor=vec4(c,smoothstep(.55,.06,d)*face*vB*1.9); }`
+          });
+          const pts = new THREE.Points(g, m); pts.renderOrder = 1; planet.add(pts); planet.userData.mat = m;
+
+          const ap = [], at = [], aph = [];
+          let made = 0, guard = 0;
+          while (made < 34 && guard++ < 3000 && cities.length > 2) {
+            const a = cities[Math.floor(rnd()*cities.length)], b = cities[Math.floor(rnd()*cities.length)];
+            const ang = a.angleTo(b); if (ang < .25 || ang > 1.3) continue;
+            const ph = rnd(), seg = 72;
+            for (let i = 0; i < seg; i++) {
+              for (const t of [i/seg, (i+1)/seg]) {
+                const v = new THREE.Vector3().copy(a).lerp(b, t).normalize().multiplyScalar(R * (1 + Math.sin(Math.PI*t)*.16*ang));
+                ap.push(v.x, v.y, v.z); at.push(t); aph.push(ph);
+              }
+            }
+            made++;
+          }
+          const ag = new THREE.BufferGeometry();
+          ag.setAttribute('position', new THREE.Float32BufferAttribute(ap, 3));
+          ag.setAttribute('aT', new THREE.Float32BufferAttribute(at, 1));
+          ag.setAttribute('aP', new THREE.Float32BufferAttribute(aph, 1));
+          const am = new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            uniforms: { uT: { value: 0 } },
+            vertexShader: `attribute float aT; attribute float aP; varying float vT; varying float vP; varying float vF;
+              void main(){ vT=aT; vP=aP; vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normalize(position)); vF=dot(n,normalize(-mv.xyz)); gl_Position=projectionMatrix*mv; }`,
+            fragmentShader: `uniform float uT; varying float vT; varying float vP; varying float vF;
+              void main(){ float h=fract(uT*.12+vP)*1.4-.2; float d=h-vT; float trail=step(0.,d)*smoothstep(.30,0.,d);
+              float a=(.28+1.*trail)*smoothstep(-.05,.30,vF); gl_FragColor=vec4(mix(vec3(.60,.75,1.),vec3(1.,1.,1.),trail),a); }`
+          });
+          const arcs = new THREE.LineSegments(ag, am); arcs.renderOrder = 3; planet.add(arcs); planet.userData.arcs = am;
+
+          const atm = new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 96, 96), new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+            vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
+            fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float f=1.-abs(dot(vN,vV)); float i=pow(smoothstep(.0,1.,f),5.)*.9; gl_FragColor=vec4(vec3(.36,.5,1.)*i,i*.55); }`
+          }));
+          atm.renderOrder = 2; planet.add(atm);
         }
-        const ag = new THREE.BufferGeometry();
-        ag.setAttribute('position', new THREE.Float32BufferAttribute(ap, 3));
-        ag.setAttribute('aT', new THREE.Float32BufferAttribute(at, 1));
-        ag.setAttribute('aP', new THREE.Float32BufferAttribute(aph, 1));
-        const am = new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-          uniforms: { uT: { value: 0 } },
-          vertexShader: `attribute float aT; attribute float aP; varying float vT; varying float vP; varying float vF;
-            void main(){ vT=aT; vP=aP; vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normalize(position)); vF=dot(n,normalize(-mv.xyz)); gl_Position=projectionMatrix*mv; }`,
-          fragmentShader: `uniform float uT; varying float vT; varying float vP; varying float vF;
-            void main(){ float h=fract(uT*.12+vP)*1.4-.2; float d=h-vT; float trail=step(0.,d)*smoothstep(.30,0.,d);
-            float a=(.28+1.*trail)*smoothstep(-.05,.30,vF); gl_FragColor=vec4(mix(vec3(.60,.75,1.),vec3(1.,1.,1.),trail),a); }`
-        });
-        const arcs = new THREE.LineSegments(ag, am); arcs.renderOrder = 3; planet.add(arcs); planet.userData.arcs = am;
 
-        /* ATMOSPHERE */
-        const atm = new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 96, 96), new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
-          vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
-          fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float f=1.-abs(dot(vN,vV)); float i=pow(smoothstep(.0,1.,f),5.)*.9; gl_FragColor=vec4(vec3(.36,.5,1.)*i,i*.55); }`
-        }));
-        atm.renderOrder = 2; planet.add(atm);
+        let planetY = -10.3, mobile = false;
+        function resize() {
+          const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, 1.75);
+          renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+          cam.aspect = w / h; cam.updateProjectionMatrix();
+          mobile = w / h < .85;
+          planetY = mobile ? -10.7 : -10.3;
+          stars.material.uniforms.uPx.value = dpr;
+          planet.userData.mat.uniforms.uPx.value = dpr;
+          render(performance.now());
+        }
+        addEventListener('resize', resize);
+
+        const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+        if (matchMedia('(pointer:fine)').matches && !reduce) {
+          addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+        }
+
+        const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+        let pS = 0; const tgt = new THREE.Vector3();
+        function render(now) {
+          const t = reduce ? 8 : now / 1000;
+          ptr.x += (ptr.tx - ptr.x) * .05;
+          ptr.y += (ptr.ty - ptr.y) * .05;
+          pS += ((window.__hero?.p || 0) - pS) * (reduce ? 1 : .12);
+          const e = ease(pS);
+          cam.position.set(ptr.x * .35, -e * .7 - ptr.y * .18, 10 - e * 2.8);
+          tgt.set(0, -e * 1.9, -e * 4);
+          cam.lookAt(tgt);
+          planet.position.set(0, planetY + e * 1.7, -8);
+          planet.rotation.set(.28, t * .08 + e * .75, .12);
+          planet.userData.mat.uniforms.uT.value = t;
+          planet.userData.arcs.uniforms.uT.value = t;
+          stars.position.y = e * .8;
+          stars.material.uniforms.uT.value = t;
+          renderer.render(scene, cam);
+        }
+        resize();
+
+        let vis = true;
+        new IntersectionObserver(es => { vis = es[0].isIntersecting }, { threshold: 0 }).observe(heroEl);
+        if (reduce) { render(performance.now()); }
+        else { const loop = n => { if (vis && !document.hidden) render(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
       }
-
-      /* LAYOUT */
-      let planetY = -10.3, mobile = false;
-      function resize() {
-        const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio, 1.75);
-        renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
-        cam.aspect = w / h; cam.updateProjectionMatrix();
-        mobile = w / h < .85;
-        planetY = mobile ? -10.7 : -10.3;
-        stars.material.uniforms.uPx.value = dpr;
-        planet.userData.mat.uniforms.uPx.value = dpr;
-        render(performance.now());
-      }
-      addEventListener('resize', resize);
-
-      /* POINTER */
-      const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-      if (matchMedia('(pointer:fine)').matches && !reduce) {
-        addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-      }
-
-      /* RENDER */
-      const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-      let pS = 0; const tgt = new THREE.Vector3();
-      function render(now) {
-        const t = reduce ? 8 : now / 1000;
-        ptr.x += (ptr.tx - ptr.x) * .05;
-        ptr.y += (ptr.ty - ptr.y) * .05;
-        pS += ((window.__hero?.p || 0) - pS) * (reduce ? 1 : .12);
-        const e = ease(pS);
-
-        cam.position.set(ptr.x * .35, -e * .7 - ptr.y * .18, 10 - e * 2.8);
-        tgt.set(0, -e * 1.9, -e * 4);
-        cam.lookAt(tgt);
-
-        planet.position.set(0, planetY + e * 1.7, -8);
-        planet.rotation.set(.28, t * .08 + e * .75, .12);
-        planet.userData.mat.uniforms.uT.value = t;
-        planet.userData.arcs.uniforms.uT.value = t;
-        stars.position.y = e * .8;
-        stars.material.uniforms.uT.value = t;
-
-        renderer.render(scene, cam);
-      }
-      resize();
-
-      let vis = true;
-      new IntersectionObserver(es => { vis = es[0].isIntersecting }, { threshold: 0 }).observe(heroEl);
-      if (reduce) { render(performance.now()); }
-      else { const loop = n => { if (vis && !document.hidden) render(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
     }
   </script>
 </body>
