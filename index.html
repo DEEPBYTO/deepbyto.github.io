@@ -415,12 +415,6 @@
 <body>
   <a href="https://wa.me/923047467957?text=Hi%20DEEPBYTO!" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-  <!-- =============================================================
-       SHARED HEADER + FOOTER TEMPLATES
-       index.html reads these and caches them to localStorage.
-       Other pages read the cache (or fetch /index.html once).
-       Do NOT rename the IDs.
-       ============================================================= -->
   <template id="header-template">
     <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
       <div class="container">
@@ -530,7 +524,7 @@
       <div class="hero-copy" id="heroCopy">
         <div class="wrap">
           <h1 class="hero-title"><img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark-hero" /></h1>
-          <p class="hero-tagline">AI &amp; Software Innovation · Digital Solutions Provider</p>
+          <p class="hero-tagline">AI &amp; Software Innovation</p>
           <div class="hero-typing"><span id="typing-text"></span><span class="cursor"></span></div>
           <p class="lede">Building AI-powered software, intelligent automation, digital products, and open-source technologies.</p>
         </div>
@@ -851,12 +845,6 @@
     </div>
   </div>
 
-  <!-- =============================================================
-       GLOBAL SHARED JS (runs on every page that includes it)
-       - Injects header/footer from template, localStorage, or /index.html
-       - Wires up dropdowns, theme toggle, mobile menu, suggest modal
-       - Caches header/footer to localStorage for other pages
-       ============================================================= -->
   <script>
     (function () {
       'use strict';
@@ -1011,7 +999,6 @@
     })();
   </script>
 
-  <!-- HERO SCROLL (homepage only) -->
   <script>
     (function(){
       const hero = document.getElementById('hero');
@@ -1039,7 +1026,6 @@
     })();
   </script>
 
-  <!-- HERO TYPING (homepage only) -->
   <script>
     (function(){
       const typingEl = document.getElementById('typing-text');
@@ -1063,7 +1049,6 @@
     })();
   </script>
 
-  <!-- REVEAL ANIMATIONS -->
   <script>
     (function(){
       const revealElements = document.querySelectorAll('.reveal');
@@ -1081,7 +1066,6 @@
     })();
   </script>
 
-  <!-- SMOOTH ANCHOR SCROLL -->
   <script>
     (function(){
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1099,7 +1083,6 @@
     })();
   </script>
 
-  <!-- THREE.JS PLANET (homepage only — exits early if no #gl canvas) -->
   <script type="module">
     const canvas = document.getElementById('gl');
     if (canvas) {
