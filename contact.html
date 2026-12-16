@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DEEPBYTO — Contact & Social Platforms</title>
+  <title>Contact & Social Platforms</title>
   <meta name="description" content="Official contact and social media channels for DEEPBYTO. Connect with us on X, Facebook, WhatsApp, Discord, Threads, GitHub, TikTok, Instagram, YouTube, and Telegram." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://deepbyto.github.io/contact/index.html" />
@@ -80,6 +80,8 @@
       --wave-blue: #3b82f6;
       --wave-green: #10b981;
       --modal-backdrop: rgba(0, 0, 0, 0.75);
+      --collab-border: rgba(255,255,255,0.15);
+      --collab-hover-border: #ffffff;
     }
     [data-theme="light"] {
       --bg-primary: #f5f5f5;
@@ -111,6 +113,8 @@
       --wave-blue: #2563eb;
       --wave-green: #059669;
       --modal-backdrop: rgba(0, 0, 0, 0.4);
+      --collab-border: rgba(0,0,0,0.12);
+      --collab-hover-border: #000000;
     }
 
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
@@ -312,7 +316,6 @@
       margin-top: 48px;
     }
 
-    /* --- Card style: centered, clean, glowing icon --- */
     .platform-card {
       position: relative;
       display: flex;
@@ -473,6 +476,45 @@
       margin-right: 8px;
     }
 
+    /* ===== COLLABORATION CARD (kept) ===== */
+    .collaboration-box {
+      margin-top: 50px;
+      padding: 40px 35px;
+      background: var(--accent-dim);
+      border: 1px solid var(--collab-border);
+      border-radius: var(--radius);
+      text-align: center;
+      transition: all var(--transition);
+      position: relative;
+      z-index: 2;
+    }
+    .collaboration-box:hover {
+      border-color: var(--collab-hover-border);
+      box-shadow: 0 15px 30px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .collaboration-box .collab-icon {
+      font-size: 2.5rem;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+    .collaboration-box h3 {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .collaboration-box p {
+      color: var(--text-secondary);
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
     /* ===== FOOTER ===== */
     .footer {
       padding: 48px 0 32px;
@@ -534,6 +576,9 @@
       .platform-card .platform-name { font-size: 0.85rem; }
       .platform-card .platform-handle { font-size: 0.68rem; }
       .platform-card .platform-arrow { width: 28px; height: 28px; font-size: 0.65rem; }
+      .collaboration-box { padding: 30px 20px; margin-top: 35px; }
+      .collaboration-box h3 { font-size: 1.2rem; }
+      .collaboration-box p { font-size: 0.95rem; }
       .section-padding { padding: 64px 0 48px; }
       .nav-brand .wordmark { height: 22px; }
     }
@@ -545,6 +590,9 @@
       .platform-card .platform-name { font-size: 0.78rem; }
       .platform-card .platform-handle { font-size: 0.62rem; }
       .platform-card .platform-arrow { width: 24px; height: 24px; font-size: 0.6rem; }
+      .collaboration-box { padding: 25px 16px; }
+      .collaboration-box h3 { font-size: 1rem; }
+      .collaboration-box p { font-size: 0.85rem; }
     }
     @media (max-width: 360px) {
       .platforms-grid { grid-template-columns: 1fr; }
@@ -662,6 +710,13 @@
           <span class="platform-arrow"><i class="fas fa-arrow-right"></i></span>
         </a>
 
+      </div>
+
+      <!-- ===== COLLABORATION CARD (kept) ===== -->
+      <div class="collaboration-box reveal">
+        <div class="collab-icon"><i class="fas fa-handshake"></i></div>
+        <h3>Open for Collaboration</h3>
+        <p>We're actively seeking learning partnerships, collaborative research opportunities, and knowledge exchange with other developers, researchers, and AI enthusiasts. Reach out to discuss potential collaborations!</p>
       </div>
 
       <div class="official-note reveal">
