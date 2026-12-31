@@ -157,24 +157,41 @@
     .nav-toggle.active span:nth-child(2) { opacity: 0; }
     .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
-    /* ============ HERO SECTION (CLEAN, NO IMAGE) ============ */
+    /* ============ HERO SECTION (WITH PARTNER.JPEG BACKGROUND) ============ */
     .hero {
       margin-top: 78px;
       position: relative;
-      min-height: 440px;
+      min-height: 480px;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(115deg, #f2f6fd 0%, #e7effb 50%, #dce8f9 100%);
+      background: #0b1f44;
       display: flex;
       align-items: center;
     }
-    .hero::before {
+    /* Background image layer */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: url('https://raw.githubusercontent.com/DEEPBYTO/deepbyto.github.io/main/Partners/Partner.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: brightness(0.6) contrast(1.05);
+    }
+    /* Dark blue overlay for readability */
+    .hero::after {
       content: '';
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 85% 30%, rgba(37,99,235,0.12), transparent 48%),
-        radial-gradient(circle at 10% 90%, rgba(27,86,180,0.08), transparent 45%);
+      z-index: 1;
+      background: linear-gradient(
+        115deg,
+        rgba(11,31,68,0.92) 0%,
+        rgba(11,31,68,0.78) 45%,
+        rgba(11,31,68,0.55) 70%,
+        rgba(11,31,68,0.85) 100%
+      );
       pointer-events: none;
     }
     .hero .container {
@@ -191,33 +208,35 @@
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--navy);
+      color: #9cc2ff;
       margin-bottom: 18px;
     }
     .hero-eyebrow::after {
       content: '';
       width: 64px;
       height: 1.5px;
-      background: #9db4d8;
+      background: #4f7fd1;
     }
     .hero h1 {
       font-size: clamp(1.9rem, 4.2vw, 3.45rem);
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -0.025em;
-      color: var(--navy);
+      color: #ffffff;
       margin-bottom: 18px;
+      text-shadow: 0 4px 26px rgba(0,0,0,0.55);
     }
     .hero h1 span {
       display: block;
-      color: var(--blue);
+      color: #6aa3ff;
     }
     .hero p {
       font-size: 1rem;
-      color: #3f4d66;
+      color: #e3ecfa;
       max-width: 520px;
       line-height: 1.65;
       margin-bottom: 28px;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
     }
     .hero-actions {
       display: flex;
@@ -236,30 +255,36 @@
       font-size: 0.9rem;
       font-weight: 700;
       transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-      box-shadow: 0 6px 18px rgba(27,86,180,0.28);
+      box-shadow: 0 6px 18px rgba(27,86,180,0.35);
       min-height: 46px;
     }
     .btn-primary:hover {
       background: #144592;
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(27,86,180,0.36);
+      box-shadow: 0 10px 24px rgba(27,86,180,0.45);
     }
     .btn-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: rgba(255,255,255,0.8);
-      color: var(--blue);
-      border: 1.5px solid var(--blue);
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      border: 1.5px solid rgba(255,255,255,0.55);
       padding: 12px 22px;
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 700;
       transition: all 0.25s ease;
       min-height: 46px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
-    .btn-outline:hover { background: var(--blue); color: #fff; }
+    .btn-outline:hover {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+    }
 
     /* ============ MAIN SECTIONS ============ */
     .section { padding: 56px 0; }
@@ -620,7 +645,7 @@
 
     /* ============ RESPONSIVE / MOBILE ============ */
     @media (max-width: 1024px) {
-      .hero { min-height: 400px; }
+      .hero { min-height: 420px; }
       .row-two { grid-template-columns: 1fr; }
       .bottom-row { grid-template-columns: 1fr 1fr; }
       .form-card { grid-column: 1 / -1; }
@@ -662,7 +687,7 @@
     @media (max-width: 560px) {
       .container { width: 94%; }
       .navbar .container { height: 70px; }
-      .hero { margin-top: 70px; min-height: 360px; }
+      .hero { margin-top: 70px; min-height: 380px; }
       .hero .container { padding: 46px 0; }
       .hero h1 { font-size: 1.75rem; line-height: 1.16; }
       .hero p { font-size: 0.94rem; }
@@ -719,8 +744,9 @@
     </div>
   </header>
 
-  <!-- ============ HERO (NO IMAGE) ============ -->
+  <!-- ============ HERO (WITH PARTNER.JPEG BACKGROUND) ============ -->
   <section class="hero" id="partners">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-copy reveal">
         <div class="hero-eyebrow">DEEPBYTO PARTNERS</div>
