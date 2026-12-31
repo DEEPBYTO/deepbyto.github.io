@@ -7,692 +7,906 @@
   <meta name="description" content="Become a DEEPBYTO Partner. Join our business development network and earn through successful client referrals and sales.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-primary: #000000; --bg-secondary: #0a0a0a; --bg-card: rgba(20,20,20,0.85);
-      --accent: #ffffff; --accent-dim: rgba(255,255,255,0.1); --accent-glow: rgba(255,255,255,0.2);
-      --text-primary: #ffffff; --text-secondary: #e0e0e0; --text-muted: #a0a0a0;
-      --border-subtle: rgba(255,255,255,0.08); --glass-bg: rgba(10,10,10,0.6);
-      --glass-border: rgba(255,255,255,0.1); --radius: 16px; --radius-sm: 10px;
-      --transition: 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+      --navy: #0b1f44;
+      --navy-dark: #071733;
+      --blue: #1b56b4;
+      --blue-bright: #2563eb;
+      --blue-soft: #eaf1fc;
+      --blue-pale: #f4f7fc;
+      --text: #172033;
+      --muted: #586579;
+      --border: #dce3ee;
+      --white: #ffffff;
+      --radius: 12px;
+      --radius-sm: 8px;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-display: 'Orbitron', 'Inter', sans-serif; --shadow-color: rgba(0,0,0,0.6);
-      --btn-primary-bg: #ffffff; --btn-primary-color: #000000; --btn-primary-hover: #cccccc;
-      --btn-secondary-border: rgba(255,255,255,0.25); --btn-secondary-hover-bg: rgba(255,255,255,0.1);
-      --badge-bg: rgba(255,255,255,0.08); --badge-border: rgba(255,255,255,0.15);
-      --footer-border: var(--border-subtle); --collab-border: rgba(255,255,255,0.15);
-      --collab-hover-border: #ffffff; --contact-card-bg: var(--bg-card);
-      --scrollbar-thumb: #ffffff; --scrollbar-track: #000000;
-      --nav-bg: rgba(0,0,0,0.7); --nav-scrolled: rgba(0,0,0,0.95);
-      --whatsapp-border: rgba(255,255,255,0.2); --lab-card-bg: var(--bg-card);
-      --value-card-bg: var(--bg-card); --wordmark-filter: brightness(0) invert(1);
-      --wave-blue: #3b82f6; --wave-green: #10b981; --modal-backdrop: rgba(0,0,0,0.75);
-      --biz-gold: #f59e0b; --biz-gold-soft: rgba(245,158,11,0.15);
+      --font-display: 'Orbitron', 'Inter', sans-serif;
+      --shadow-sm: 0 2px 10px rgba(11,31,68,0.06);
+      --shadow-md: 0 8px 26px rgba(11,31,68,0.12);
     }
-    [data-theme="light"] {
-      --bg-primary: #f5f5f5; --bg-secondary: #eeeeee; --bg-card: rgba(255,255,255,0.85);
-      --accent: #000000; --accent-dim: rgba(0,0,0,0.08); --accent-glow: rgba(0,0,0,0.15);
-      --text-primary: #111111; --text-secondary: #333333; --text-muted: #666666;
-      --border-subtle: rgba(0,0,0,0.1); --glass-bg: rgba(255,255,255,0.7);
-      --glass-border: rgba(0,0,0,0.12); --shadow-color: rgba(0,0,0,0.15);
-      --btn-primary-bg: #000000; --btn-primary-color: #ffffff; --btn-primary-hover: #333333;
-      --btn-secondary-border: rgba(0,0,0,0.25); --btn-secondary-hover-bg: rgba(0,0,0,0.08);
-      --badge-bg: rgba(0,0,0,0.06); --badge-border: rgba(0,0,0,0.12);
-      --footer-border: rgba(0,0,0,0.1); --collab-border: rgba(0,0,0,0.12);
-      --collab-hover-border: #000000; --contact-card-bg: rgba(255,255,255,0.85);
-      --scrollbar-thumb: #333333; --scrollbar-track: #e0e0e0;
-      --nav-bg: rgba(255,255,255,0.85); --nav-scrolled: rgba(255,255,255,0.95);
-      --whatsapp-border: rgba(0,0,0,0.2); --lab-card-bg: rgba(255,255,255,0.85);
-      --value-card-bg: rgba(255,255,255,0.85); --wordmark-filter: brightness(0) invert(0);
-      --wave-blue: #2563eb; --wave-green: #059669; --modal-backdrop: rgba(0,0,0,0.4);
-      --biz-gold: #d97706; --biz-gold-soft: rgba(217,119,6,0.12);
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; scroll-padding-top: 84px; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
     }
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; scroll-padding-top: 76px; }
-    body { font-family: var(--font-sans); background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; transition: background 0.4s ease, color 0.3s ease; }
-    ::selection { background: var(--accent); color: var(--bg-primary); }
-    a { color: var(--text-primary); text-decoration: none; transition: color var(--transition); }
-    a:hover { color: var(--text-secondary); }
+    a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-    .section-padding { padding: 100px 0 80px; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
-    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 12px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
 
-    /* ============ NAVBAR (shared) ============ */
-    .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 16px 0; background: var(--nav-bg); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid var(--glass-border); transition: background 0.3s ease, box-shadow 0.3s ease; }
-    .navbar.scrolled { background: var(--nav-scrolled); box-shadow: 0 4px 25px var(--shadow-color); }
-    .navbar .container { display: flex; align-items: center; justify-content: space-between; }
-    .nav-brand { display: flex; align-items: center; }
-    .nav-brand .wordmark { height: 26px; width: auto; display: block; filter: var(--wordmark-filter); transition: filter 0.4s ease; }
-    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); letter-spacing: 0.02em; transition: color var(--transition); position: relative; }
-    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--accent); transition: width var(--transition); border-radius: 4px; }
-    .nav-links a:hover { color: var(--text-primary); }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a.active { color: var(--text-primary); }
-    .nav-links a.active::after { width: 100%; }
-    .nav-cta { display: inline-block; padding: 8px 20px; border-radius: 50px; background: var(--btn-primary-bg); color: var(--btn-primary-color) !important; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); border: none; cursor: pointer; }
-    .nav-cta:hover { background: var(--btn-primary-hover); color: var(--btn-primary-color) !important; transform: translateY(-1px); box-shadow: 0 8px 20px var(--accent-glow); }
-    .nav-cta::after { display: none !important; }
-    .nav-dropdown { position: relative; list-style: none; }
-    .nav-dropdown-toggle { display: inline-flex; align-items: center; gap: 7px; background: none; border: none; cursor: pointer; padding: 0; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); letter-spacing: 0.02em; transition: color var(--transition); position: relative; }
-    .nav-dropdown-toggle .dd-text { position: relative; }
-    .nav-dropdown-toggle .dd-text::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--accent); transition: width var(--transition); border-radius: 4px; }
-    .nav-dropdown-toggle:hover .dd-text { color: var(--text-primary); }
-    .nav-dropdown-toggle:hover .dd-text::after { width: 100%; }
-    .nav-dropdown-toggle .dd-arrow { display: inline-flex; align-items: center; justify-content: center; font-size: 0.6rem; transition: transform 0.3s ease; padding: 4px; border-radius: 4px; cursor: pointer; }
-    .nav-dropdown-toggle .dd-arrow:hover { background: var(--accent-dim); }
-    .nav-dropdown.open .nav-dropdown-toggle .dd-text { color: var(--text-primary); }
-    .nav-dropdown.open .nav-dropdown-toggle .dd-text::after { width: 100%; }
-    .nav-dropdown.open .nav-dropdown-toggle .dd-arrow { transform: rotate(180deg); }
-    .nav-dropdown-toggle.active .dd-text { color: var(--text-primary); }
-    .nav-dropdown-toggle.active .dd-text::after { width: 100%; }
-    .nav-dropdown-menu { position: absolute; top: calc(100% + 16px); left: 50%; transform: translateX(-50%) translateY(-8px); min-width: 250px; list-style: none; margin: 0; padding: 8px; background: var(--nav-scrolled); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); border: 1px solid var(--glass-border); border-radius: 14px; box-shadow: 0 18px 45px var(--shadow-color); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; z-index: 1002; }
-    .nav-dropdown.open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-    .nav-dropdown-menu li { list-style: none; }
-    .nav-dropdown-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 14px; border-radius: 9px; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); white-space: nowrap; transition: background var(--transition), color var(--transition); }
-    .nav-dropdown-menu a::after { display: none !important; }
-    .nav-dropdown-menu a:hover, .nav-dropdown-menu a:focus-visible { background: var(--accent-dim); color: var(--text-primary); outline: none; }
-    .nav-dropdown-menu a i { width: 16px; text-align: center; font-size: 0.8rem; }
-    .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
-    .nav-toggle:hover { background: var(--accent-dim); }
-    .nav-toggle span { display: block; width: 26px; height: 2px; background: var(--text-primary); border-radius: 4px; transition: all 0.3s ease; transform-origin: center; }
-    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
-    .nav-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
-    .theme-toggle { display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--glass-border); border-radius: 50px; padding: 6px 14px 6px 10px; color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: all var(--transition); font-family: var(--font-sans); background: var(--badge-bg); }
-    .theme-toggle:hover { border-color: var(--accent); color: var(--text-primary); background: var(--accent-dim); }
-    .theme-toggle i { font-size: 0.9rem; }
-    .theme-toggle .toggle-icon { display: flex; align-items: center; gap: 4px; }
+    /* ============ HEADER / NAVBAR ============ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e8edf5;
+      transition: box-shadow 0.3s ease;
+    }
+    .navbar.scrolled { box-shadow: 0 4px 20px rgba(11,31,68,0.08); }
+    .navbar .container {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
 
-    /* ============ PARTNER HERO WITH TEAM BACKGROUND IMAGE ============ */
-    .partner-hero {
-      padding: 160px 0 120px;
+    /* Wordmark in Header */
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .nav-brand .wordmark {
+      height: 28px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(0);
+      transition: opacity 0.2s ease;
+    }
+    .nav-brand .wordmark:hover { opacity: 0.85; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2b3a55;
       position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border-subtle);
-      background: #000;
-      isolation: isolate;
+      padding: 6px 0;
+      transition: color 0.25s ease;
     }
-    .partner-hero .hero-bg {
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a.active { color: var(--blue); }
+    .nav-links a.active::after {
+      content: '';
       position: absolute;
-      inset: 0;
-      z-index: 0;
-      background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=85&auto=format&fit=crop');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      filter: brightness(0.35) contrast(1.1) saturate(1.1);
-      transition: filter 0.4s ease;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2.5px;
+      background: var(--blue);
+      border-radius: 4px;
     }
-    .partner-hero .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(110deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 45%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0.85) 100%);
-      transition: opacity 0.4s ease;
-    }
-    [data-theme="light"] .partner-hero .hero-bg { filter: brightness(0.75) contrast(1.05) saturate(1.05); }
-    [data-theme="light"] .partner-hero .hero-overlay { background: linear-gradient(110deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 45%, rgba(255,255,255,0.55) 75%, rgba(255,255,255,0.85) 100%); }
 
-    .partner-hero .container { position: relative; z-index: 3; }
-    .partner-hero .eyebrow {
-      color: var(--biz-gold);
-      font-size: 0.75rem;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: inline-block;
-      background: var(--biz-gold-soft);
-      padding: 6px 18px;
-      border-radius: 50px;
-      border: 1px solid var(--biz-gold);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      transition: background 0.25s ease, transform 0.2s ease;
     }
-    .partner-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+    .nav-btn:hover { background: #144592; transform: translateY(-1px); }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .nav-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    /* ============ HERO SECTION ============ */
+    .hero {
+      margin-top: 78px;
+      position: relative;
+      min-height: 480px;
+      background: linear-gradient(115deg, #f2f6fd 0%, #e7effb 45%, #dce8f9 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 45%, rgba(37,99,235,0.12), transparent 45%),
+        linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.55) 42.5%, transparent 43%),
+        linear-gradient(115deg, transparent 58%, rgba(255,255,255,0.45) 58.5%, transparent 59%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 30px;
+      min-height: 480px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-copy { padding: 54px 0; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
       font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      margin-bottom: 24px;
-      max-width: 800px;
-      text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 18px;
     }
-    [data-theme="light"] .partner-hero h1 { color: #111; text-shadow: 0 4px 30px rgba(255,255,255,0.5); }
-    .partner-hero p {
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.9);
-      max-width: 620px;
-      line-height: 1.7;
-      margin-bottom: 32px;
-      text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+    .hero-eyebrow::after {
+      content: '';
+      width: 64px;
+      height: 1.5px;
+      background: #9db4d8;
     }
-    [data-theme="light"] .partner-hero p { color: rgba(0,0,0,0.85); text-shadow: 0 2px 15px rgba(255,255,255,0.4); }
-    .partner-hero .btn-primary {
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(2.2rem, 4.2vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+    .hero h1 span {
+      display: block;
+      color: var(--blue);
+    }
+    .hero p {
+      font-size: 1rem;
+      color: #3f4d66;
+      max-width: 500px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--biz-gold);
-      color: #000000;
-      padding: 14px 32px;
-      border-radius: 50px;
+      background: var(--blue);
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-size: 0.88rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      transition: all var(--transition);
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 6px 24px rgba(245,158,11,0.35);
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 18px rgba(27,86,180,0.28);
     }
-    .partner-hero .btn-primary:hover {
-      background: #fbbf24;
+    .btn-primary:hover {
+      background: #144592;
       transform: translateY(-2px);
-      box-shadow: 0 12px 35px rgba(245,158,11,0.55);
-      color: #000000;
+      box-shadow: 0 10px 24px rgba(27,86,180,0.36);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.75);
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover { background: var(--blue); color: #fff; }
+
+    .hero-visual {
+      position: relative;
+      height: 100%;
+      min-height: 480px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 16px 16px 0 0;
+      box-shadow: -18px 18px 40px rgba(11,31,68,0.14);
+      mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 100%);
     }
 
-    /* ============ PARTNER SECTIONS ============ */
-    .partner-section { padding: 90px 0 80px; background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); }
-    .partner-section.alt { background: var(--bg-secondary); }
-    .partner-section .section-label { display: inline-block; font-family: var(--font-display); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-primary); margin-bottom: 12px; background: var(--accent-dim); padding: 4px 14px; border-radius: 50px; border: 1px solid var(--glass-border); }
-    .partner-section .section-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.6rem); letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.15; color: var(--text-primary); }
-    .partner-section .section-desc { color: var(--text-secondary); max-width: 600px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 48px; }
+    /* ============ MAIN SECTIONS ============ */
+    .section { padding: 56px 0; }
+    .section + .section { padding-top: 10px; }
 
-    .partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .partner-card { background: var(--bg-card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 32px 28px; transition: all var(--transition); position: relative; overflow: hidden; }
-    .partner-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 45px var(--shadow-color); }
-    .partner-card .card-number { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; color: var(--biz-gold); margin-bottom: 16px; }
-    .partner-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
-    .partner-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; }
+    .row-two {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 34px;
+      align-items: start;
+    }
 
-    .details-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 45px; margin-top: 10px; }
-    .detail-item { border-bottom: 1px solid var(--border-subtle); padding: 18px 0; }
-    .detail-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: var(--text-primary); }
-    .detail-item p { font-size: 0.88rem; color: var(--text-secondary); }
+    .block-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .block-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: var(--blue);
+      border-radius: 3px;
+    }
+    .block-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
 
-    .notice-box { margin-top: 36px; padding: 22px 26px; background: var(--biz-gold-soft); border-left: 4px solid var(--biz-gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; }
-    .notice-box strong { color: var(--biz-gold); }
+    /* Benefits cards */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .benefit-card {
+      background: var(--blue-pale);
+      border: 1px solid #e1e9f6;
+      border-radius: var(--radius);
+      padding: 20px 14px 18px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      border-color: #b8cdf0;
+      box-shadow: var(--shadow-sm);
+      background: #eef4fd;
+    }
+    .benefit-card i {
+      font-size: 1.55rem;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .benefit-card h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
 
-    .apply-form-wrap { max-width: 760px; margin: 0 auto; background: var(--bg-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 40px 36px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .field { display: flex; flex-direction: column; gap: 7px; }
+    /* Responsibilities */
+    .resp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+    .resp-list li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #293854;
+    }
+    .resp-list li i {
+      color: var(--blue);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .together-card {
+      background: #dbe7fa;
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .together-card .globe-icon {
+      font-size: 2.1rem;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .together-card p {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .together-card .line {
+      width: 56px;
+      height: 3px;
+      background: var(--blue);
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+
+    /* Bottom 3-column row */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+      padding-bottom: 60px;
+    }
+
+    .join-block .block-title { font-size: 1.25rem; }
+    .join-block p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 280px;
+    }
+    .applicants {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      position: relative;
+    }
+    .applicants::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: #e1e8f3;
+    }
+    .applicant {
+      text-align: center;
+      padding: 6px 4px;
+    }
+    .applicant .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #e6eefb;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 10px;
+    }
+    .applicant h5 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .network-banner {
+      background: linear-gradient(135deg, #071733 0%, #0d2954 60%, #123a78 100%);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+      box-shadow: var(--shadow-md);
+    }
+    .network-banner::after {
+      content: '';
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      width: 210px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(59,130,246,0.45) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .network-banner h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .network-banner p {
+      font-size: 0.86rem;
+      color: #cddcf5;
+      max-width: 220px;
+      line-height: 1.55;
+      position: relative;
+      z-index: 2;
+    }
+    .network-banner .globe-art {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      width: 175px;
+      height: 120px;
+      opacity: 0.85;
+      z-index: 1;
+    }
+
+    /* Application Form */
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .form-card .form-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; }
-    .field input, .field select, .field textarea { width: 100%; padding: 13px 15px; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); font: inherit; font-size: 0.9rem; background: var(--bg-primary); color: var(--text-primary); transition: border-color var(--transition), box-shadow var(--transition); }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-    .field textarea { min-height: 110px; resize: vertical; }
-    .submit-btn { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; font-family: var(--font-sans); background: var(--btn-primary-bg); color: var(--btn-primary-color); padding: 14px 36px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; transition: all var(--transition); }
-    .submit-btn:hover { background: var(--btn-primary-hover); transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow); }
-    .form-note { color: var(--text-muted); font-size: 0.75rem; margin-top: 16px; line-height: 1.6; }
+    .field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #2c3b56;
+    }
+    .field label span { color: #dc2626; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d3dce9;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: #fbfcfe;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #93a1b5; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .field textarea { min-height: 64px; resize: vertical; }
+    .submit-btn {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      width: 100%;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .submit-btn:hover { background: var(--blue); transform: translateY(-1px); }
 
-    /* ============ FOOTER (shared) ============ */
-    .footer { padding: 48px 0 32px; border-top: 1px solid var(--footer-border); background: var(--bg-primary); transition: background 0.4s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
-    .footer .container { position: relative; z-index: 1; }
-    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-    .footer-brand .fb-name { display: flex; align-items: center; }
-    .footer-brand .fb-name img { height: 22px; width: auto; filter: var(--wordmark-filter); transition: filter 0.4s ease; }
-    .footer-brand .fb-tagline { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px 28px; }
-    .footer-links a { font-size: 0.8rem; color: var(--text-secondary); transition: color var(--transition); }
-    .footer-links a:hover { color: var(--text-primary); }
-    .footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--footer-border); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
-    .footer-bottom p { font-size: 0.75rem; color: var(--text-muted); }
+    /* ============ FOOTER ============ */
+    .footer {
+      background: #091a36;
+      color: #cbd7ea;
+      padding: 22px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.78rem;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+    }
+    .footer-brand .f-wordmark {
+      height: 22px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.95;
+      transition: opacity 0.2s ease;
+    }
+    .footer-brand .f-wordmark:hover { opacity: 1; }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-socials a {
+      color: #cbd7ea;
+      font-size: 1rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-socials a:hover { color: #fff; transform: translateY(-2px); }
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #dbe6f8;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .footer-contact a:hover { color: #fff; }
+    .footer-copy {
+      color: #9bb0cf;
+      font-size: 0.75rem;
+    }
 
     /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* Floating WhatsApp */
-    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: var(--bg-primary); color: var(--text-primary); font-size: 2.2rem; box-shadow: 0 8px 30px var(--shadow-color); transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; border: 2px solid var(--whatsapp-border); cursor: pointer; text-decoration: none; }
-    .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 12px 40px var(--accent-glow); background: var(--bg-secondary); border-color: var(--accent); color: var(--text-primary); }
-    .whatsapp-float i { filter: drop-shadow(0 2px 4px var(--shadow-color)); }
 
     /* Responsive */
     @media (max-width: 1024px) {
-      .partner-grid { grid-template-columns: repeat(2, 1fr); }
-      .details-list { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+      .hero-visual { min-height: 320px; }
+      .hero-visual img { height: 340px; border-radius: 14px; mask-image: none; -webkit-mask-image: none; }
+      .row-two { grid-template-columns: 1fr; }
+      .bottom-row { grid-template-columns: 1fr 1fr; }
+      .form-card { grid-column: 1 / -1; }
     }
     @media (max-width: 768px) {
-      .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--bg-primary); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); flex-direction: column; justify-content: center; align-items: center; gap: 28px; padding: 40px; overflow-y: auto; transition: right 0.4s cubic-bezier(0.25,0.46,0.45,0.94); border-left: 1px solid var(--glass-border); }
-      .nav-links.open { right: 0; }
-      .nav-links a { font-size: 1.1rem; }
-      .nav-toggle { display: flex; z-index: 1001; }
-      .nav-cta { display: none; }
-      .nav-links .nav-cta-mobile { display: inline-block; padding: 12px 32px; border-radius: 50px; background: var(--btn-primary-bg); color: var(--btn-primary-color); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
-      .nav-links .nav-cta-mobile:hover { background: var(--btn-primary-hover); color: var(--btn-primary-color); }
-      .theme-toggle .toggle-text { display: none; }
-      .nav-dropdown { width: 100%; text-align: center; }
-      .nav-dropdown-toggle { width: 100%; justify-content: center; font-size: 1.1rem; }
-      .nav-dropdown-menu { position: static; left: auto; top: auto; transform: none; min-width: 0; width: 100%; padding: 0; margin-top: 0; background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; opacity: 1; visibility: visible; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
-      .nav-dropdown.open .nav-dropdown-menu { transform: none; max-height: 520px; padding: 10px 0 0; }
-      .nav-dropdown-menu a { justify-content: center; font-size: 1rem; padding: 10px 12px; }
-      .partner-hero { padding: 120px 0 80px; }
-      .partner-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        position: fixed;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-140%);
+        transition: transform 0.3s ease;
+        box-shadow: 0 12px 26px rgba(11,31,68,0.1);
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-toggle { display: flex; }
+      .nav-actions .nav-btn { display: none; }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .bottom-row { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .apply-form-wrap { padding: 28px 22px; }
-      .footer-grid { flex-direction: column; text-align: center; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-      .partner-section { padding: 60px 0 50px; }
+      .footer-inner { flex-direction: column; text-align: center; }
     }
     @media (max-width: 480px) {
-      .container { padding: 0 16px; }
-      .whatsapp-float { width: 52px; height: 52px; font-size: 1.8rem; bottom: 18px; right: 18px; }
-      .partner-hero h1 { font-size: 2rem; }
-      .partner-card { padding: 24px 20px; }
-      .nav-brand .wordmark { height: 22px; }
+      .hero h1 { font-size: 2rem; }
+      .hero-copy { padding: 36px 0; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .applicants { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <a href="https://wa.me/923047467957?text=Hi%20DEEPBYTO!" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <!-- ============ HEADER ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <!-- Wordmark in header -->
+      <a href="/index.html" class="nav-brand" aria-label="DEEPBYTO Home">
+        <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark">
+      </a>
 
-  <!-- ============ HEADER (shared template) ============ -->
-  <template id="header-template">
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-      <div class="container">
-        <a href="/index.html" class="nav-brand" aria-label="DEEPBYTO home">
-          <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="wordmark">
-        </a>
-        <ul class="nav-links" id="navLinks" role="menubar">
-          <li class="nav-dropdown" id="companyDropdown" role="none">
-            <button class="nav-dropdown-toggle" id="companyToggle" aria-haspopup="true" aria-expanded="false" aria-controls="companyMenu">
-              <span class="dd-text" data-scroll="about">Company</span>
-              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-            </button>
-            <ul class="nav-dropdown-menu" id="companyMenu" role="menu" aria-label="Company">
-              <li role="none"><a href="/index.html#about" role="menuitem"><i class="fas fa-info-circle"></i> About</a></li>
-              <li role="none"><a href="/index.html#vision" role="menuitem"><i class="fas fa-eye"></i> Our Vision</a></li>
-              <li role="none"><a href="/index.html#mission" role="menuitem"><i class="fas fa-bullseye"></i> Our Mission</a></li>
-            </ul>
-          </li>
-          <li class="nav-dropdown" id="servicesDropdown" role="none">
-            <button class="nav-dropdown-toggle" id="servicesToggle" aria-haspopup="true" aria-expanded="false" aria-controls="servicesMenu">
-              <span class="dd-text" data-scroll="services">Services</span>
-              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-            </button>
-            <ul class="nav-dropdown-menu" id="servicesMenu" role="menu" aria-label="Services">
-              <li role="none"><a href="/services/ai-services.html" role="menuitem"><i class="fas fa-robot"></i> AI Services</a></li>
-              <li role="none"><a href="/services/web-services.html" role="menuitem"><i class="fas fa-globe"></i> Web Services</a></li>
-              <li role="none"><a href="/services/software-development-services.html" role="menuitem"><i class="fas fa-code"></i> Software Development</a></li>
-              <li role="none"><a href="/services/mobile-app-development-services.html" role="menuitem"><i class="fas fa-mobile-screen"></i> Mobile App Development</a></li>
-              <li role="none"><a href="/services/cloud-deployment-services.html" role="menuitem"><i class="fas fa-cloud"></i> Cloud &amp; Deployment</a></li>
-              <li role="none"><a href="/services/maintenance-support-services.html" role="menuitem"><i class="fas fa-screwdriver-wrench"></i> Maintenance &amp; Support</a></li>
-              <li role="none"><a href="/services/cybersecurity-services.html" role="menuitem"><i class="fas fa-shield-halved"></i> Cybersecurity</a></li>
-            </ul>
-          </li>
-          <li role="none"><a href="https://deepbyto.github.io/business/" role="menuitem">Business</a></li>
-          <li class="nav-dropdown" id="techDropdown" role="none">
-            <button class="nav-dropdown-toggle" id="techToggle" aria-haspopup="true" aria-expanded="false" aria-controls="techMenu">
-              <span class="dd-text" onclick="window.location.href='https://deepbyto.github.io/technologies/'">Technologies</span>
-              <span class="dd-arrow" data-toggle="dropdown"><i class="fas fa-chevron-down"></i></span>
-            </button>
-            <ul class="nav-dropdown-menu" id="techMenu" role="menu" aria-label="Technologies">
-              <li role="none"><a href="/technologies/ai-agents.html" role="menuitem"><i class="fas fa-robot"></i> AI Agents</a></li>
-              <li role="none"><a href="/technologies/automation.html" role="menuitem"><i class="fas fa-gears"></i> Automation</a></li>
-              <li role="none"><a href="/technologies/developer-tools.html" role="menuitem"><i class="fas fa-toolbox"></i> Developer Tools</a></li>
-              <li role="none"><a href="/technologies/machine-learning.html" role="menuitem"><i class="fas fa-brain"></i> Machine Learning</a></li>
-              <li role="none"><a href="/technologies/internal-platforms.html" role="menuitem"><i class="fas fa-server"></i> Internal Platforms</a></li>
-              <li role="none"><a href="/technologies/digital-products.html" role="menuitem"><i class="fas fa-cube"></i> Digital Products</a></li>
-            </ul>
-          </li>
-          <li class="nav-dropdown" id="moreDropdown" role="none">
-            <button class="nav-dropdown-toggle" id="moreToggle" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
-              More <i class="fas fa-chevron-down dd-chevron"></i>
-            </button>
-            <ul class="nav-dropdown-menu" id="moreMenu" role="menu" aria-label="More pages">
-              <li role="none"><a href="https://deepbyto.github.io/demos/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-eye"></i> Demos</a></li>
-              <li role="none"><a href="https://deepbyto.github.io/Tools/" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fas fa-toolbox"></i> Tools</a></li>
-              <li role="none"><a href="https://deepbyto.github.io/Articles%20%26%20Blogs/articles-blogs.html" role="menuitem"><i class="fas fa-newspaper"></i> Articles &amp; Blogs</a></li>
-              <li role="none"><a href="#" id="suggestFromMore" role="menuitem"><i class="fas fa-lightbulb"></i> Suggest a Tool</a></li>
-            </ul>
-          </li>
-          <li role="none"><a href="/index.html#contact" role="menuitem">Contact</a></li>
-          <li role="none">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-              <span class="toggle-icon"><i class="fas fa-moon" id="themeIcon"></i></span>
-              <span class="toggle-text" id="themeLabel">Dark</span>
-            </button>
-          </li>
-          <li role="none" class="nav-cta-mobile" style="display:none;">
-            <a href="/index.html#contact" class="nav-cta" style="display:inline-block;">Contact</a>
-          </li>
-        </ul>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/index.html#about">About</a></li>
+        <li><a href="/index.html#services">Services</a></li>
+        <li><a href="https://deepbyto.github.io/technologies/">Technologies</a></li>
+        <li><a href="#partners" class="active">Partners</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Theme toggle removed as requested -->
+        <a href="#apply" class="nav-btn">Join Our Team <i class="fas fa-arrow-right"></i></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
           <span></span><span></span><span></span>
         </button>
       </div>
-    </nav>
-  </template>
+    </div>
+  </header>
 
-  <!-- ============ FOOTER (shared template) ============ -->
-  <template id="footer-template">
-    <footer class="footer" role="contentinfo">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <div class="fb-name"><img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO"></div>
-            <div class="fb-tagline">AI &amp; Software Innovation</div>
-          </div>
-          <div class="footer-links">
-            <a href="https://deepbyto.github.io/business/">Business</a>
-            <a href="https://github.com/DEEPBYTO" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://x.com/deepbyto" target="_blank" rel="noopener noreferrer">X</a>
-            <a href="https://youtube.com/@DEEPBYTO" target="_blank" rel="noopener noreferrer">YouTube</a>
-            <a href="https://discord.gg/HWhBYHjApe" target="_blank" rel="noopener noreferrer">Discord</a>
-            <a href="mailto:deepbyto@gmail.com">Email</a>
-            <a href="https://whatsapp.com/channel/0029Vb7amWN89ingvwgz6V0T" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </div>
-        </div>
-        <div class="footer-bottom"><p>&copy; 2026 DEEPBYTO. All rights reserved.</p></div>
-      </div>
-    </footer>
-  </template>
-
-  <div id="site-header"></div>
-
-  <!-- ============ MAIN CONTENT ============ -->
-  <main>
-
-    <!-- Hero with team background image -->
-    <section class="partner-hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="container">
-        <div class="reveal">
-          <span class="eyebrow">DEEPBYTO Business Network</span>
-          <h1>Build Business Relationships. Grow With DEEPBYTO.</h1>
-          <p>We are expanding our business development network and welcoming motivated individuals who can help connect businesses with our AI, software and digital solutions.</p>
-          <a href="#apply" class="btn-primary">Become a Partner <i class="fas fa-arrow-right"></i></a>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="partners">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <div class="hero-eyebrow">DEEPBYTO PARTNERS</div>
+        <h1>Build Business Relationships. <span>Grow With DEEPBYTO.</span></h1>
+        <p>Join our growing partner network and help businesses discover innovative AI, software and digital solutions.</p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn-primary">Apply Now <i class="fas fa-arrow-right"></i></a>
+          <a href="#benefits" class="btn-outline">Learn More</a>
         </div>
       </div>
-    </section>
 
-    <!-- Opportunity -->
-    <section class="partner-section" id="opportunity">
-      <div class="container">
-        <div class="reveal">
-          <span class="section-label">The Opportunity</span>
-          <h2 class="section-title">Become a DEEPBYTO Partner</h2>
-          <p class="section-desc">Work independently, develop business connections and earn commissions by introducing potential clients to DEEPBYTO.</p>
-        </div>
-        <div class="partner-grid">
-          <div class="partner-card reveal">
-            <div class="card-number">01 / FLEXIBILITY</div>
-            <h3>Independent Work</h3>
-            <p>Manage your business development activities independently and connect with potential clients in your area.</p>
+      <div class="hero-visual reveal">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=85&auto=format&fit=crop" alt="DEEPBYTO Partner Team">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENEFITS + RESPONSIBILITIES ============ -->
+  <section class="section" id="benefits">
+    <div class="container row-two">
+      <!-- Partner Benefits -->
+      <div class="reveal">
+        <h2 class="block-title">Partner Benefits</h2>
+        <p class="block-sub">As a DEEPBYTO Partner, you get:</p>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Commission on Successful Projects</h4>
           </div>
-          <div class="partner-card reveal">
-            <div class="card-number">02 / EARNINGS</div>
-            <h3>Commission-Based</h3>
-            <p>Earn commissions on eligible projects successfully secured through your efforts.</p>
+          <div class="benefit-card">
+            <i class="fas fa-shield-halved"></i>
+            <h4>Official DEEPBYTO Branding Support</h4>
           </div>
-          <div class="partner-card reveal">
-            <div class="card-number">03 / GROWTH</div>
-            <h3>Business Experience</h3>
-            <p>Develop communication, marketing, networking and professional business development skills.</p>
+          <div class="benefit-card">
+            <i class="fas fa-handshake"></i>
+            <h4>Professional Network &amp; Resources</h4>
+          </div>
+          <div class="benefit-card">
+            <i class="fas fa-arrow-trend-up"></i>
+            <h4>Growth Opportunity</h4>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Responsibilities -->
-    <section class="partner-section alt" id="responsibilities">
-      <div class="container">
-        <div class="reveal">
-          <span class="section-label">Partner Responsibilities</span>
-          <h2 class="section-title">How You Will Contribute</h2>
-          <p class="section-desc">Partners help DEEPBYTO identify business opportunities and establish valuable client relationships.</p>
-        </div>
-        <div class="details-list reveal">
-          <div class="detail-item">
-            <h3>Identify Potential Clients</h3>
-            <p>Find businesses and individuals who may need our solutions.</p>
-          </div>
-          <div class="detail-item">
-            <h3>Introduce DEEPBYTO</h3>
-            <p>Present our products, services and business capabilities.</p>
-          </div>
-          <div class="detail-item">
-            <h3>Develop Connections</h3>
-            <p>Build professional relationships with prospective clients.</p>
-          </div>
-          <div class="detail-item">
-            <h3>Generate Opportunities</h3>
-            <p>Refer qualified leads and help bring new projects.</p>
-          </div>
-        </div>
-        <div class="notice-box reveal">
-          <strong>Compensation:</strong> This is an independent, commission-based partner opportunity, not a fixed-salary employment position. Commission rates and payment terms will be agreed in writing before any sales activity begins.
+      <!-- Responsibilities -->
+      <div class="reveal">
+        <h2 class="block-title">Your Responsibilities</h2>
+        <p class="block-sub">Help us connect with businesses and promote our solutions.</p>
+        <ul class="resp-list">
+          <li><i class="fas fa-circle-check"></i> Find potential business clients</li>
+          <li><i class="fas fa-circle-check"></i> Introduce DEEPBYTO products and services</li>
+          <li><i class="fas fa-circle-check"></i> Build professional relationships</li>
+          <li><i class="fas fa-circle-check"></i> Generate qualified leads</li>
+          <li><i class="fas fa-circle-check"></i> Represent our brand with professionalism</li>
+        </ul>
+
+        <div class="together-card">
+          <div class="globe-icon"><i class="fas fa-globe"></i></div>
+          <p>Together, we can build a stronger digital future worldwide.</p>
+          <div class="line"></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Who Can Apply -->
-    <section class="partner-section">
-      <div class="container">
-        <div class="reveal">
-          <span class="section-label">Who Can Apply</span>
-          <h2 class="section-title">We Welcome Motivated Individuals</h2>
-          <p class="section-desc">Applications are welcome from both male and female candidates interested in business development and client relationships.</p>
-        </div>
-        <div class="partner-grid">
-          <div class="partner-card reveal">
-            <h3>Communication</h3>
-            <p>Confident communication and professional interaction.</p>
+  <!-- ============ BOTTOM ROW: WHO CAN JOIN + NETWORK + FORM ============ -->
+  <section class="section" id="apply">
+    <div class="container bottom-row">
+      <!-- Who Can Join -->
+      <div class="join-block reveal">
+        <h2 class="block-title">Who Can Join?</h2>
+        <p>We welcome motivated individuals, both male and female, who are interested in business and technology.</p>
+        <div class="applicants">
+          <div class="applicant">
+            <div class="avatar"><i class="fas fa-user-tie"></i></div>
+            <h5>Male Applicants</h5>
           </div>
-          <div class="partner-card reveal">
-            <h3>Business Interest</h3>
-            <p>Interest in technology, business and digital solutions.</p>
-          </div>
-          <div class="partner-card reveal">
-            <h3>Responsibility</h3>
-            <p>Professional conduct, reliability and a willingness to learn.</p>
+          <div class="applicant">
+            <div class="avatar"><i class="fas fa-user"></i></div>
+            <h5>Female Applicants</h5>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Application Form -->
-    <section class="partner-section alt" id="apply">
-      <div class="container">
-        <div class="reveal" style="text-align: center; max-width: 680px; margin: 0 auto 40px;">
-          <span class="section-label">Applications</span>
-          <h2 class="section-title">Apply to Become a Partner</h2>
-          <p class="section-desc" style="margin-left: auto; margin-right: auto;">Share your details with us. Our team can review your application and contact you regarding the next steps.</p>
+      <!-- Partner Network Banner -->
+      <div class="network-banner reveal">
+        <div>
+          <h3>Our Partner Network</h3>
+          <p>Be part of a global community that grows together.</p>
         </div>
-        <div class="apply-form-wrap reveal">
-          <form id="partnerForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="name">Full Name *</label>
-                <input id="name" name="name" required>
-              </div>
-              <div class="field">
-                <label for="gender">Gender *</label>
-                <select id="gender" name="gender" required>
-                  <option value="">Select</option>
-                  <option>Male</option>
-                  <option>Female</option>
-                  <option>Prefer not to say</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="email">Email Address *</label>
-                <input type="email" id="email" name="email" required>
-              </div>
-              <div class="field">
-                <label for="phone">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" required>
-              </div>
-              <div class="field">
-                <label for="location">City / Country *</label>
-                <input id="location" name="location" required>
-              </div>
-              <div class="field">
-                <label for="experience">Experience</label>
-                <select id="experience" name="experience">
-                  <option value="">Select</option>
-                  <option>No experience</option>
-                  <option>Less than 1 year</option>
-                  <option>1–3 years</option>
-                  <option>3+ years</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="message">Why would you like to become a DEEPBYTO Partner?</label>
-                <textarea id="message" name="message"></textarea>
-              </div>
+        <svg class="globe-art" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="100" cy="65" r="52" stroke="rgba(147,197,253,0.45)" stroke-width="1.2"/>
+          <ellipse cx="100" cy="65" rx="26" ry="52" stroke="rgba(147,197,253,0.35)" stroke-width="1"/>
+          <ellipse cx="100" cy="65" rx="52" ry="26" stroke="rgba(147,197,253,0.35)" stroke-width="1"/>
+          <path d="M48 65H152M100 13V117" stroke="rgba(147,197,253,0.35)" stroke-width="1"/>
+          <circle cx="64" cy="48" r="2.5" fill="#93c5fd"/>
+          <circle cx="126" cy="42" r="2.5" fill="#93c5fd"/>
+          <circle cx="118" cy="82" r="2.5" fill="#60a5fa"/>
+          <circle cx="78" cy="86" r="2.5" fill="#60a5fa"/>
+          <path d="M64 48L126 42M78 86L118 82M64 48L78 86" stroke="rgba(147,197,253,0.4)" stroke-width="0.9" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+
+      <!-- Application Form -->
+      <div class="form-card reveal" id="contact">
+        <h3>Partner Application Form</h3>
+        <p class="form-sub">Fill in the details below and become a DEEPBYTO Partner.</p>
+
+        <form id="partnerForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name <span>*</span></label>
+              <input id="name" name="name" placeholder="Enter your name" required>
             </div>
-            <button class="submit-btn" type="submit">Submit Application <i class="fas fa-paper-plane"></i></button>
-            <p class="form-note">By applying, you agree that DEEPBYTO may contact you regarding your application.</p>
-          </form>
-        </div>
+            <div class="field">
+              <label for="gender">Gender <span>*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="email">Email Address <span>*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number <span>*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="Your contact number" required>
+            </div>
+            <div class="field">
+              <label for="location">City / Country <span>*</span></label>
+              <input id="location" name="location" placeholder="Your location" required>
+            </div>
+            <div class="field">
+              <label for="experience">Experience</label>
+              <select id="experience" name="experience">
+                <option value="">Select Experience</option>
+                <option>No experience</option>
+                <option>Less than 1 year</option>
+                <option>1–3 years</option>
+                <option>3+ years</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">Message (Optional)</label>
+              <textarea id="message" name="message" placeholder="Tell us why you want to join..."></textarea>
+            </div>
+            <button class="submit-btn" type="submit">Submit Application <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </form>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <!-- Wordmark in footer -->
+      <div class="footer-brand">
+        <img src="https://deepbyto.github.io/wordmark.png" alt="DEEPBYTO" class="f-wordmark">
+      </div>
 
-  <div id="site-footer"></div>
+      <!-- Exact social links provided -->
+      <div class="footer-socials">
+        <a href="https://x.com/deepbyto" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61578591521846" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://whatsapp.com/channel/0029Vb7amWN89ingvwgz6V0T" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://discord.gg/HWhBYHjApe" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        <a href="https://www.threads.com/@deepbyto" target="_blank" rel="noopener noreferrer" aria-label="Threads"><i class="fab fa-threads"></i></a>
+        <a href="https://github.com/DEEPBYTO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.tiktok.com/@deepbyto?_r=1&_t=ZS-9BznSysBRIu" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.instagram.com/deepbyto?lqvp=NDY4angzbXVsa2hv" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@deepbyto" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://t.me/deepbyto" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+      </div>
+
+      <div class="footer-contact">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:deepbyto@gmail.com">deepbyto@gmail.com</a>
+      </div>
+
+      <div class="footer-copy">© 2026 DEEPBYTO. All rights reserved.</div>
+    </div>
+  </footer>
 
   <!-- ============ SCRIPTS ============ -->
   <script>
     (function () {
       'use strict';
 
-      // Theme management (same as main page)
-      function setTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('deepbyto-theme', theme);
-        const themeIcon = document.getElementById('themeIcon');
-        const themeLabel = document.getElementById('themeLabel');
-        if (themeIcon && themeLabel) {
-          if (theme === 'light') { themeIcon.className = 'fas fa-sun'; themeLabel.textContent = 'Light'; }
-          else { themeIcon.className = 'fas fa-moon'; themeLabel.textContent = 'Dark'; }
-        }
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.content = theme === 'light' ? '#f5f5f5' : '#000000';
-      }
-      setTheme(localStorage.getItem('deepbyto-theme') || 'dark');
+      // Sticky navbar shadow
+      const navbar = document.getElementById('navbar');
+      const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 18);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-      // Inject header/footer from templates (no external fetch needed; already in DOM)
-      function injectShared() {
-        const headerTarget = document.getElementById('site-header');
-        const footerTarget = document.getElementById('site-footer');
-        const headerHTML = document.getElementById('header-template')?.innerHTML;
-        const footerHTML = document.getElementById('footer-template')?.innerHTML;
-        if (headerTarget && headerHTML) headerTarget.innerHTML = headerHTML;
-        if (footerTarget && footerHTML) footerTarget.innerHTML = footerHTML;
-        initHeaderEvents();
-        setTheme(localStorage.getItem('deepbyto-theme') || 'dark');
-      }
+      // Mobile nav toggle
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      navToggle?.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+      });
 
-      function initHeaderEvents() {
-        const navbar = document.getElementById('navbar');
-        const navToggle = document.getElementById('navToggle');
-        const navLinks = document.getElementById('navLinks');
-        const themeToggle = document.getElementById('themeToggle');
-        const navDropdowns = document.querySelectorAll('.nav-dropdown');
-
-        if (themeToggle) {
-          themeToggle.addEventListener('click', () => {
-            const cur = document.documentElement.getAttribute('data-theme');
-            setTheme(cur === 'light' ? 'dark' : 'light');
-          });
-        }
-
-        if (navbar) {
-          const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
-          window.addEventListener('scroll', onScroll, { passive: true });
-          onScroll();
-        }
-
-        function closeAllDropdowns() {
-          navDropdowns.forEach(dd => {
-            dd.classList.remove('open');
-            const t = dd.querySelector('.nav-dropdown-toggle');
-            if (t) t.setAttribute('aria-expanded', 'false');
-          });
-        }
-
-        if (navToggle && navLinks) {
-          navToggle.addEventListener('click', () => {
-            const open = navLinks.classList.toggle('open');
-            navToggle.classList.toggle('active', open);
-            navToggle.setAttribute('aria-expanded', String(open));
-          });
-        }
-
-        navDropdowns.forEach(dd => {
-          const toggle = dd.querySelector('.nav-dropdown-toggle');
-          const arrow = dd.querySelector('.dd-arrow');
-          if (toggle) {
-            toggle.addEventListener('click', (e) => {
-              if (e.target.closest('.dd-arrow')) {
-                e.preventDefault();
-                const isOpen = dd.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', String(isOpen));
-                if (isOpen) {
-                  navDropdowns.forEach(other => { if (other !== dd) { other.classList.remove('open'); other.querySelector('.nav-dropdown-toggle')?.setAttribute('aria-expanded','false'); } });
-                }
-              }
-            });
-          }
-          if (arrow) {
-            arrow.addEventListener('click', (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              const isOpen = dd.classList.toggle('open');
-              toggle?.setAttribute('aria-expanded', String(isOpen));
-              if (isOpen) {
-                navDropdowns.forEach(other => { if (other !== dd) { other.classList.remove('open'); other.querySelector('.nav-dropdown-toggle')?.setAttribute('aria-expanded','false'); } });
-              }
-            });
-          }
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!e.target.closest('.nav-dropdown')) closeAllDropdowns();
-        });
-
-        // Close mobile menu on link click
-        navLinks?.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            if (window.innerWidth <= 768) {
-              navLinks.classList.remove('open');
-              navToggle?.classList.remove('active');
-              navToggle?.setAttribute('aria-expanded', 'false');
-            }
-            closeAllDropdowns();
-          });
-        });
-      }
-
-      // Partner form submission (mailto)
-      document.getElementById('partnerForm')?.addEventListener('submit', function(e) {
+      // Partner form -> mailto
+      document.getElementById('partnerForm')?.addEventListener('submit', function (e) {
         e.preventDefault();
         const data = new FormData(this);
-        const subject = encodeURIComponent("DEEPBYTO Partner Application");
+        const subject = encodeURIComponent('DEEPBYTO Partner Application');
         const body = encodeURIComponent(
-          "DEEPBYTO PARTNER APPLICATION\n\n" +
-          "Name: " + data.get("name") + "\n" +
-          "Gender: " + data.get("gender") + "\n" +
-          "Email: " + data.get("email") + "\n" +
-          "Phone: " + data.get("phone") + "\n" +
-          "Location: " + data.get("location") + "\n" +
-          "Experience: " + data.get("experience") + "\n" +
-          "Message: " + data.get("message")
+          'DEEPBYTO PARTNER APPLICATION\n\n' +
+          'Name: ' + data.get('name') + '\n' +
+          'Gender: ' + data.get('gender') + '\n' +
+          'Email: ' + data.get('email') + '\n' +
+          'Phone: ' + data.get('phone') + '\n' +
+          'Location: ' + data.get('location') + '\n' +
+          'Experience: ' + (data.get('experience') || 'N/A') + '\n' +
+          'Message: ' + (data.get('message') || 'N/A')
         );
-        window.location.href = "mailto:deepbyto@gmail.com?subject=" + subject + "&body=" + body;
+        window.location.href = 'mailto:deepbyto@gmail.com?subject=' + subject + '&body=' + body;
       });
 
       // Reveal on scroll
@@ -705,15 +919,8 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.12 });
         revealEls.forEach(el => observer.observe(el));
-      }
-
-      // Initialize shared header/footer on DOM ready
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', injectShared);
-      } else {
-        injectShared();
       }
     })();
   </script>
